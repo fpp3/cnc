@@ -6,6 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Core Board Connectors")
+		(date "2026-11-30")
 		(rev "1.0.0")
 		(company "UTN FRC")
 		(comment 1 "Gaston Grasso")
@@ -5119,7 +5120,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "15b9cae1-10f6-4f93-a927-37e72067162b")
-		(property "Reference" "C301"
+		(property "Reference" "C21"
 			(at 186.69 147.3199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5197,15 +5198,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b6e1598-cf52-4db9-ad08-a96e5ceba101")
+			(uuid "d1ba4dd0-d1b7-423c-80ae-24615594401b")
 		)
 		(pin "2"
-			(uuid "594eda5e-e863-4cee-b498-9cf2c5241d6a")
+			(uuid "11659e53-9654-4df1-a8c4-ae2fc21b8136")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "C301")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -5223,7 +5224,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3280e422-b54d-43c1-a5b6-8dc441b5331e")
-		(property "Reference" "R301"
+		(property "Reference" "R11"
 			(at 199.39 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5301,15 +5302,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "4c1cb9a8-3cc5-43dd-8a68-126982f4ea23")
+			(uuid "fc2ab55f-56b9-4c1b-8cdd-d22a62f59dbe")
 		)
 		(pin "1"
-			(uuid "3280bfb7-b0ac-4ef0-b356-fd7e55e82542")
+			(uuid "51a9df8a-3a95-4861-bf57-da6820dbc31c")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "R301")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -5327,7 +5328,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3cf1d064-8e1e-4eaa-8df4-46f5e4864ae5")
-		(property "Reference" "J313"
+		(property "Reference" "J16"
 			(at 209.55 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5403,24 +5404,24 @@
 			)
 		)
 		(pin "3"
-			(uuid "ac3187f6-0772-4945-948c-7f0210069b56")
+			(uuid "cf50229d-edd5-47d2-9f77-1864ddaae444")
 		)
 		(pin "SH"
-			(uuid "e12b46b1-dacf-40d9-997d-4eb70fc6219a")
+			(uuid "62849664-9385-4b68-a0a9-f0edd4369e8c")
 		)
 		(pin "1"
-			(uuid "d7232574-9e94-4d0c-8cf7-26d7b5faed82")
+			(uuid "379ea0e1-2cfc-4559-a319-25c444fcbf72")
 		)
 		(pin "4"
-			(uuid "3afb3519-1459-42e1-9164-e7600bf5f771")
+			(uuid "b7e6deaf-2df8-4abd-977c-ac91a0600788")
 		)
 		(pin "2"
-			(uuid "80b461ae-a72a-4a40-98a1-03c29ed43454")
+			(uuid "63bb13fc-7979-4f02-b987-c8187f377a6f")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J313")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J16")
 					(unit 1)
 				)
 			)
@@ -5437,7 +5438,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6560a4ca-522c-4b4f-974a-00095b7880c4")
-		(property "Reference" "J312"
+		(property "Reference" "J15"
 			(at 168.91 107.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5448,7 +5449,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Z_END"
 			(at 168.91 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5515,18 +5516,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed1c3841-a69e-4df6-afea-147ed57fff0b")
+			(uuid "4b823293-7373-4ef0-b5cb-39b668ebc0b7")
 		)
 		(pin "2"
-			(uuid "0e3f145c-237e-4a02-bfbd-327d792c7160")
+			(uuid "49732282-8990-47ba-85a4-6cfe18364f36")
 		)
 		(pin "3"
-			(uuid "cc9b5619-f91a-467b-bb51-15acca5cfb13")
+			(uuid "743208a9-150e-4bbc-b1f0-e189b8939154")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J312")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J15")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -5548,7 +5549,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "65f0fb8f-a7d7-4131-80af-51190a430969")
-		(property "Reference" "J303"
+		(property "Reference" "J6"
 			(at 93.98 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5558,7 +5559,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x04_Odd_Even"
+		(property "Value" "AUX1"
 			(at 93.98 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5602,33 +5603,33 @@
 			)
 		)
 		(pin "8"
-			(uuid "2a602fd2-37d8-4b4b-a074-dbc3f712cc4d")
+			(uuid "2d8e5785-fe8f-4700-9a26-7f8c452219bb")
 		)
 		(pin "6"
-			(uuid "24ceff9b-6fe0-46a4-8fe7-f348ff6f18b7")
+			(uuid "877d3afc-55ba-4ebe-b086-7900f8cd4bab")
 		)
 		(pin "5"
-			(uuid "5d79ef12-5227-41e4-8f74-58e0cbcfca73")
+			(uuid "21692e28-63db-473c-8c4d-b582982a5199")
 		)
 		(pin "4"
-			(uuid "e32c190d-940e-442a-a956-fa7f67dd5a32")
+			(uuid "1d6c6cf5-18ce-4421-af0c-aa6859ce41e7")
 		)
 		(pin "3"
-			(uuid "67adca70-540d-4ff9-8703-aee7c3725c83")
+			(uuid "8acd85fd-cbf9-4095-8c7b-cb487b1d5bdb")
 		)
 		(pin "7"
-			(uuid "85a3641e-5c31-492e-98d4-c3ac94e3c882")
+			(uuid "d366e5f2-64a9-4cb7-93e3-8c22451cb483")
 		)
 		(pin "1"
-			(uuid "2711fc20-ff7e-43ab-828d-e886a4bd7ac6")
+			(uuid "84737527-5a6e-46c4-b865-5d0560776c9f")
 		)
 		(pin "2"
-			(uuid "e928a7d3-c085-419f-b5dd-1790d5719690")
+			(uuid "4d2cfcf5-e0d1-4629-9332-3092f639ebc5")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J303")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J6")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -5657,7 +5658,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7bec29d4-8cf2-4e14-a3c3-5e3f83f30f68")
-		(property "Reference" "R303"
+		(property "Reference" "R13"
 			(at 231.14 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5735,15 +5736,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "bba31f7a-7fd3-4ed3-9a60-a35e3054d3c3")
+			(uuid "ce35dae9-c8f9-4bf2-acae-0baaa667b3c0")
 		)
 		(pin "1"
-			(uuid "57b6656f-8c37-4ad5-bb1e-a20d3e83f284")
+			(uuid "a9a0cd3d-bbc6-4eed-b5f2-1283e7e349de")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "R303")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -5760,7 +5761,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "807d58dd-3dff-4f33-9660-3ac9311d9d0a")
-		(property "Reference" "J310"
+		(property "Reference" "J13"
 			(at 168.91 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5771,7 +5772,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "X_END"
 			(at 168.91 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5838,18 +5839,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "d4b3b1b8-0c35-4dc0-b62c-e4b7c22b056b")
+			(uuid "6b73d806-d821-4993-b536-d644f020bef4")
 		)
 		(pin "2"
-			(uuid "39922c45-c13b-4f78-8971-524ec5a0474f")
+			(uuid "02784271-b72d-4ce6-9ff2-8213fb8ab1b8")
 		)
 		(pin "3"
-			(uuid "d88acdf3-6da0-4c0f-83b2-ab2b475e993e")
+			(uuid "872b0d70-e35c-4c28-89b1-8f81e6c961e1")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J310")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J13")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -5871,7 +5872,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9e2880da-af08-47da-b694-ac495861de74")
-		(property "Reference" "R304"
+		(property "Reference" "R14"
 			(at 231.14 77.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5949,15 +5950,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "14f6daa1-d79a-4191-b32c-613ad1eec768")
+			(uuid "6f52e42e-c707-4412-ad25-595fb9c2b707")
 		)
 		(pin "1"
-			(uuid "308831ef-2d84-4459-b2d4-08e2d46e5661")
+			(uuid "00bfbb12-25f7-4348-99c9-c7bd472e49ed")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "R304")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -5974,7 +5975,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aa4b1945-9c82-477b-a872-e064f25ccfec")
-		(property "Reference" "J307"
+		(property "Reference" "J10"
 			(at 137.16 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5985,7 +5986,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x04"
+		(property "Value" "X_DRV"
 			(at 137.16 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6052,21 +6053,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "db37e6dc-92f3-4c10-a39d-20115decef7b")
+			(uuid "48cc8263-cc6e-4432-ae52-466a825dd599")
 		)
 		(pin "2"
-			(uuid "2dcaeb3f-6f54-47a8-8886-eff1608718e1")
+			(uuid "0618b4df-6563-48e8-8cfd-d4999722cc19")
 		)
 		(pin "3"
-			(uuid "aaa9bd72-ab4e-42c7-a477-96c8949a3789")
+			(uuid "548400f8-31a1-43ae-b9d4-18d07a885d0d")
 		)
 		(pin "4"
-			(uuid "81ab89ea-adfd-47b3-a8b9-cfcbbdf4c5aa")
+			(uuid "b79b0c32-4c71-4a1b-b951-c855841e25e3")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J307")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J10")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -6087,7 +6088,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "abb2f6c5-d199-4ee2-86bd-e8d5db68c52c")
-		(property "Reference" "J309"
+		(property "Reference" "J12"
 			(at 137.16 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6098,7 +6099,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x04"
+		(property "Value" "Z_DRV"
 			(at 137.16 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6165,21 +6166,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "a58ee742-8c1a-49aa-b0f2-6407fc82d867")
+			(uuid "c2b43e5d-6d8c-46fa-bea7-83ce0ee0e10a")
 		)
 		(pin "2"
-			(uuid "553c53f4-1a5c-431e-8d86-cfaeed78bbbd")
+			(uuid "fa859650-051a-4bb6-834c-79087f07ad9c")
 		)
 		(pin "3"
-			(uuid "d1304d6d-f8da-496a-97a8-6e5f209b238c")
+			(uuid "021afa51-3c54-4d38-b3d1-35554915920c")
 		)
 		(pin "4"
-			(uuid "567874b9-0322-405e-aa47-9d028fc235ec")
+			(uuid "1b28b503-ec91-4e8a-a5f0-28fa59823dcb")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J309")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J12")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -6201,7 +6202,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b622b11a-246e-458a-9566-c5cdef2d4edb")
-		(property "Reference" "J306"
+		(property "Reference" "J9"
 			(at 93.98 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6211,7 +6212,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x04_Odd_Even"
+		(property "Value" "AUX4"
 			(at 93.98 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6255,33 +6256,33 @@
 			)
 		)
 		(pin "8"
-			(uuid "fc3d1c80-69e2-4256-9377-f28f75aa7c0a")
+			(uuid "83f16244-a0eb-42f8-86d9-bf86749929e0")
 		)
 		(pin "6"
-			(uuid "e7ec3274-9ffd-41ce-a430-200fbf1cf933")
+			(uuid "3f374fea-e041-4315-945f-e269a0399672")
 		)
 		(pin "5"
-			(uuid "ef85a028-d523-4110-a90c-858330756db1")
+			(uuid "2ee3f745-c51b-457a-a7d9-abb1df040c63")
 		)
 		(pin "4"
-			(uuid "c8f33da3-b7cd-43f2-9b9c-6737a66f1969")
+			(uuid "c8c16532-ba30-41b2-a935-384288638f0e")
 		)
 		(pin "3"
-			(uuid "bed042e3-82fa-4682-8272-b41829d49677")
+			(uuid "d5d17ca9-2a7e-4850-97cf-e10a0ee43759")
 		)
 		(pin "7"
-			(uuid "0e7fcdb7-5709-48be-9772-41f729788821")
+			(uuid "94fef5f0-df7e-4bce-a332-b90f09f5b049")
 		)
 		(pin "1"
-			(uuid "eb0f6417-bcc1-4dc9-a19d-0b879c55669c")
+			(uuid "a8370ccf-dbad-4eb7-a9f4-c0fe81db66d5")
 		)
 		(pin "2"
-			(uuid "b5797894-d0ba-4e56-9d43-426e60fd4f5b")
+			(uuid "1d828b95-0808-4c48-b22d-d18481868404")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J306")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J9")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -6310,7 +6311,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b9ca2671-d224-427e-8918-9d0be4753e71")
-		(property "Reference" "C302"
+		(property "Reference" "C22"
 			(at 199.39 147.3199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6388,15 +6389,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b29c0afe-82c0-4bca-a565-698acb01dcf4")
+			(uuid "11e3f639-cad2-4b28-b548-1943889e4ae8")
 		)
 		(pin "2"
-			(uuid "c7892de9-0f38-49d2-9938-9f4a95f4afa0")
+			(uuid "0a4ad650-949b-415d-8713-3e2ae0617052")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "C302")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -6414,7 +6415,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bcc296e4-f459-4321-a35e-978b5ea8c5f6")
-		(property "Reference" "R302"
+		(property "Reference" "R12"
 			(at 222.25 55.8799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6492,15 +6493,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "8e707ff7-09cb-465e-bb8e-87a0a84fd89a")
+			(uuid "79e12a4c-74a8-4c6d-b5e4-3276b7b1b319")
 		)
 		(pin "1"
-			(uuid "603b3f32-e6d6-48da-95a6-cf2e7fb1667d")
+			(uuid "8cc27d64-6ace-4e3f-8f0b-02b1e79e04a4")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "R302")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -6518,7 +6519,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c3023e8c-e36f-4122-8b0c-ebcce19ad5a4")
-		(property "Reference" "C303"
+		(property "Reference" "C23"
 			(at 210.82 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6596,15 +6597,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "efa1ebc0-5207-46d6-8f9d-5f8ccb51dd21")
+			(uuid "431d0cf6-6474-46c6-a570-61eb42988ecd")
 		)
 		(pin "2"
-			(uuid "1bed6f5e-e365-4780-9b3f-aa9e22471b58")
+			(uuid "f6c09a36-14b6-4ca0-8c41-85e933144b37")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "C303")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -6622,7 +6623,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d460a5e6-35d4-45cd-b3ba-e12daabd1390")
-		(property "Reference" "J304"
+		(property "Reference" "J7"
 			(at 93.98 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6632,7 +6633,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x04_Odd_Even"
+		(property "Value" "AUX2"
 			(at 93.98 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6676,33 +6677,33 @@
 			)
 		)
 		(pin "8"
-			(uuid "a9cc05a7-505b-44cb-8c04-17c8bd84d644")
+			(uuid "1a48a5e8-5e68-4986-9b1c-b34a84c1e5c3")
 		)
 		(pin "6"
-			(uuid "63ed1f3f-90e3-47db-97c3-9eba0c7cd33a")
+			(uuid "a7e09f6b-0d13-4f94-8b89-2d7d959da88a")
 		)
 		(pin "5"
-			(uuid "36f56112-9cd3-4720-8476-6971e8037bba")
+			(uuid "40341540-4f6d-4b1e-93c5-4df080114ef8")
 		)
 		(pin "4"
-			(uuid "1f31b9fb-3961-4543-9183-e453588651cb")
+			(uuid "99a0c19a-8f61-4566-9246-93810b38e87c")
 		)
 		(pin "3"
-			(uuid "98e3cd42-5251-45fb-9565-3ce5394fe3d1")
+			(uuid "5f96e613-a9c3-4581-b543-ff7f73e5a0ed")
 		)
 		(pin "7"
-			(uuid "3a1ba31e-210c-46ec-a9ad-98758956cf36")
+			(uuid "bdc57a68-cfac-44c9-9c41-06a3a966b707")
 		)
 		(pin "1"
-			(uuid "7fed4902-d538-4cb5-a720-f0b59982a75b")
+			(uuid "1285c3c4-6c8e-4e94-8a54-50ae3a110ae6")
 		)
 		(pin "2"
-			(uuid "fd243fb0-c245-41b7-abf9-462b16ac928a")
+			(uuid "0f90d55d-76a1-4407-87d3-5233974d99a8")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J304")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J7")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -6731,7 +6732,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d731c424-601c-4892-a8e4-8efd1d27494b")
-		(property "Reference" "J314"
+		(property "Reference" "J17"
 			(at 235.585 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6807,36 +6808,36 @@
 			)
 		)
 		(pin "SH"
-			(uuid "6c503d0e-8e6d-4132-b37c-d909fe2ecd46")
+			(uuid "4fdea5ad-9474-4bad-8ddc-7994b87bdfc7")
 		)
 		(pin "1"
-			(uuid "641289b4-5df9-41a6-a526-8416979f97c5")
+			(uuid "65f121b2-1de1-4e57-8c25-1df83b4a2e0a")
 		)
 		(pin "5"
-			(uuid "21c0e1a8-7601-4668-bd0a-6a8fadebb82f")
+			(uuid "561381c8-d0e1-490a-8fe3-defc352eed0f")
 		)
 		(pin "2"
-			(uuid "b301ea97-955c-42ec-a952-6c415d3fc77b")
+			(uuid "084c3a68-dd21-4d4b-a43b-8bd0aa3e035c")
 		)
 		(pin "3"
-			(uuid "1e792a00-19da-4dfd-93d5-a58e2549bca2")
+			(uuid "51f0e795-0484-47c0-817a-4d5e9b09e6d3")
 		)
 		(pin "8"
-			(uuid "14a91e4f-223f-458c-8847-cf6b2c37c36d")
+			(uuid "20c31b92-19af-4f4c-bfac-7495110e8d34")
 		)
 		(pin "4"
-			(uuid "2f202dd6-f218-4489-b319-ac435bbcaf40")
+			(uuid "ef13a26b-be9c-4b79-91fe-b1f1acfa1088")
 		)
 		(pin "7"
-			(uuid "331d0c37-88d8-4514-8998-45aaba907d46")
+			(uuid "6108a4db-2be7-4bd9-9f90-88f588a47c49")
 		)
 		(pin "6"
-			(uuid "cc8fa7c6-7fc9-4c36-b0a4-d325b1c34281")
+			(uuid "695b5bd9-e523-469a-96a5-5c5c03048799")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J314")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J17")
 					(unit 1)
 				)
 			)
@@ -6853,7 +6854,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8f62516-576d-4723-9a40-9ae5bd89298d")
-		(property "Reference" "J311"
+		(property "Reference" "J14"
 			(at 168.91 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6864,7 +6865,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Y_END"
 			(at 168.91 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6931,18 +6932,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d857769-d23f-4574-a93e-0e155e5599bd")
+			(uuid "3a824793-ef16-4ff0-8865-04d23b52ec07")
 		)
 		(pin "2"
-			(uuid "e96eb590-983f-40ce-a411-6d8c3bf7d449")
+			(uuid "d1e19b86-344d-43e8-88f3-9f9201e8511f")
 		)
 		(pin "3"
-			(uuid "ab643116-d2cf-4be6-8a7d-130304b714ca")
+			(uuid "408d1572-4e3f-473b-a4a7-b642b5bd534b")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J311")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J14")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -6964,7 +6965,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dc91f492-aab7-44b5-9588-f1dae85882c1")
-		(property "Reference" "J301"
+		(property "Reference" "J4"
 			(at 46.99 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6974,7 +6975,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x05_Odd_Even"
+		(property "Value" "EXP1"
 			(at 46.99 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7018,39 +7019,39 @@
 			)
 		)
 		(pin "8"
-			(uuid "f80e9436-a39d-4ee4-85a0-6f508698bf32")
+			(uuid "ec15c066-a23e-4899-a08e-909a5902a31d")
 		)
 		(pin "7"
-			(uuid "04c0d2b5-b116-4ca6-876a-b0d3cca9ce6b")
+			(uuid "e1a081a6-3e43-467b-842f-c2e4f2ab3530")
 		)
 		(pin "9"
-			(uuid "48201b41-2f47-417c-87c1-897502ae5bff")
+			(uuid "fbc9b9f4-58d8-4546-ae83-3f4211eb272b")
 		)
 		(pin "6"
-			(uuid "4a7b6fa0-f535-4800-80cc-af76490ff6dc")
+			(uuid "a0f5b5c1-bcd3-4816-ac18-1e448ddfa4e3")
 		)
 		(pin "10"
-			(uuid "8a8acd3d-05e3-4cd8-a53a-fb11dee29375")
+			(uuid "8c54e067-bc2e-400b-8d50-05147331717c")
 		)
 		(pin "5"
-			(uuid "4f664157-ddf9-4dd4-af0f-c6d63f52cf9f")
+			(uuid "6ef4e624-3c73-4a0d-ac94-6b6c725a619e")
 		)
 		(pin "2"
-			(uuid "027b728f-47c7-405b-8c3f-fc67ac77198d")
+			(uuid "fea11a79-4281-491a-adf9-e234386ce579")
 		)
 		(pin "3"
-			(uuid "f61aed0a-903c-43be-992d-d25ddf0730b3")
+			(uuid "3f99a57e-db14-41e9-a32d-264eace1b935")
 		)
 		(pin "1"
-			(uuid "463e89c4-6ac6-42e7-a3e0-dcc27990ca95")
+			(uuid "2b1f7621-26bf-468a-ad9a-80ce41ec8b43")
 		)
 		(pin "4"
-			(uuid "33ac0ad8-87f7-4943-9c43-988867ce2cdc")
+			(uuid "12457e1a-db5b-4ac6-9174-4a73e7abe344")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J301")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J4")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -7078,7 +7079,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1cf840a-8590-447d-9a9d-65b37f66af68")
-		(property "Reference" "J308"
+		(property "Reference" "J11"
 			(at 137.16 88.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7089,7 +7090,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x04"
+		(property "Value" "Y_DRV"
 			(at 137.16 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7156,21 +7157,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "322abe24-2abf-40fe-85f1-8797ca1e0e0b")
+			(uuid "22e05e2e-0f65-4885-a334-46344b32374d")
 		)
 		(pin "2"
-			(uuid "58482452-1aa3-42da-b091-3e3791657a3a")
+			(uuid "214ac232-a6f8-4be7-ac79-b6df5a2dabb5")
 		)
 		(pin "3"
-			(uuid "1371b5cf-c20f-4f26-aaeb-f9384b668131")
+			(uuid "cdadda20-8ec5-45b2-bb94-678b37b185d6")
 		)
 		(pin "4"
-			(uuid "bc14919d-8f9b-42a5-9a6f-6099c9b498fe")
+			(uuid "06ebf871-0941-444d-8cf8-0f586f276403")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J308")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J11")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -7192,7 +7193,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e632c6ab-2942-4737-bc8b-c16521261096")
-		(property "Reference" "J305"
+		(property "Reference" "J8"
 			(at 95.25 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7203,7 +7204,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x04"
+		(property "Value" "AUX3"
 			(at 95.25 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7270,21 +7271,21 @@
 			)
 		)
 		(pin "3"
-			(uuid "06befbe5-77e8-493a-a8fa-c5475f58c189")
+			(uuid "438a2c06-1b11-4cf4-a4d6-40f3c8a654ef")
 		)
 		(pin "1"
-			(uuid "4f2efcef-4c86-42cd-b8ac-a9169e1d5012")
+			(uuid "6b2dbeb9-96b9-4b7c-a9b1-ba0ecb86c322")
 		)
 		(pin "4"
-			(uuid "e07ef94d-2e80-4595-8420-2f7ea2445bd9")
+			(uuid "04bab077-c6c7-4827-ad89-21e5a7bc75cf")
 		)
 		(pin "2"
-			(uuid "a4f1af98-30f0-4fc8-8c2d-0c584c24c3ef")
+			(uuid "ce13cc45-de1b-43bd-a084-17e17f213b06")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J305")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J8")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -7310,7 +7311,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f1c7da60-d164-4c84-a143-fa9e75527780")
-		(property "Reference" "JP301"
+		(property "Reference" "JP1"
 			(at 149.86 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7386,18 +7387,18 @@
 			)
 		)
 		(pin "2"
-			(uuid "331148af-d926-459b-8517-18a5fff5ddae")
+			(uuid "5c7db8fa-95d2-4c59-88ca-6b59ef2ceb5d")
 		)
 		(pin "3"
-			(uuid "02a0302f-6006-469a-8e26-b240b57e0042")
+			(uuid "c579d884-7c0d-4092-b5c4-4b3c32301be1")
 		)
 		(pin "1"
-			(uuid "c5b0699d-9be6-4be8-8710-c236919bec68")
+			(uuid "3a2ee0f5-ecd5-41c8-9a17-7c9929d9e2ae")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "JP301")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "JP1")
 					(unit 1)
 				)
 			)
@@ -7415,7 +7416,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fae7fd13-8b97-46b1-8e09-58a4f6099a43")
-		(property "Reference" "J302"
+		(property "Reference" "J5"
 			(at 46.99 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7425,7 +7426,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x05_Odd_Even"
+		(property "Value" "EXP2"
 			(at 46.99 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7469,39 +7470,39 @@
 			)
 		)
 		(pin "8"
-			(uuid "0e623e20-03cf-46e3-9430-9562a75ac925")
+			(uuid "6607fc34-64c8-4e6b-baec-72b44ac44076")
 		)
 		(pin "7"
-			(uuid "bb98d679-b654-4a4a-9a5c-2fc06a756e88")
+			(uuid "bf78ef34-26cf-4dbd-bab0-eb29c26051d9")
 		)
 		(pin "9"
-			(uuid "bac639a6-9017-4764-b97b-434b4b771724")
+			(uuid "e7a4592a-f07c-4171-a76d-8456281512c5")
 		)
 		(pin "6"
-			(uuid "e010c62c-edc3-4f91-992c-94d80fecf868")
+			(uuid "b7a30976-2f77-44e1-93d5-da646beca5d6")
 		)
 		(pin "10"
-			(uuid "8056b975-453b-4897-8eb7-de10c0f0e20a")
+			(uuid "64cd39e4-8c9b-4bd1-b7d9-f4532f4aee3f")
 		)
 		(pin "5"
-			(uuid "7be29393-0141-44f2-acd7-5d1cd0f57b89")
+			(uuid "9f02c976-d08f-430d-abcc-d974e5091d64")
 		)
 		(pin "2"
-			(uuid "242cab0c-dd79-4de4-be30-d161fd962b9d")
+			(uuid "f678efed-f7ba-451d-a7b2-4a75787b0a9f")
 		)
 		(pin "3"
-			(uuid "56eb5583-997c-4bf9-bbc3-c52b47a9efcd")
+			(uuid "10534cd6-0dc5-41e6-8190-a3ad35e68f47")
 		)
 		(pin "1"
-			(uuid "3f1d9324-52f4-4e62-b2b9-8c348b44d51d")
+			(uuid "8e38109a-a385-4a2e-a0cd-c320ef29caf8")
 		)
 		(pin "4"
-			(uuid "42877ae3-20b4-4ed7-8c8b-c65863d2bcc3")
+			(uuid "a607c96e-1f5c-4162-b6e1-ad3440b4bcaf")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "J302")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "J5")
 					(unit 1)
 					(variant
 						(name "GD32F103RCT6")
@@ -7530,7 +7531,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fc1307e2-b599-4c8c-9f47-120693525904")
-		(property "Reference" "U301"
+		(property "Reference" "U4"
 			(at 250.19 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7608,27 +7609,27 @@
 			)
 		)
 		(pin "4"
-			(uuid "841faf0d-add3-4f06-a2ee-67f124b3b549")
+			(uuid "41614633-6083-4420-b95d-d06203afac8e")
 		)
 		(pin "1"
-			(uuid "0b55e242-9577-4d08-a329-28f14217e1f5")
+			(uuid "ef163da3-6332-4e2a-9990-8c72996b7629")
 		)
 		(pin "3"
-			(uuid "cb2bc126-377c-444c-a153-9be58380e43d")
+			(uuid "e72a01e4-c2ed-44d0-b809-65baf2de1c45")
 		)
 		(pin "2"
-			(uuid "a6a54df0-f38f-40f4-80ae-133ed64f1217")
+			(uuid "8ef8345b-d185-4991-9e0b-d1c9de3d2b46")
 		)
 		(pin "6"
-			(uuid "7f193551-a51e-4654-adea-bb36b08308bf")
+			(uuid "c3319c4f-6958-445c-b3b0-08d7a31426e6")
 		)
 		(pin "5"
-			(uuid "59010c45-7974-4c87-a5e0-aaf52e818e9b")
+			(uuid "e0eb5e70-3273-47c8-87b3-41763833b320")
 		)
 		(instances
-			(project "cnc_mainboard"
-				(path "/babe01e8-b5e3-4e64-9941-eb5b274d4891/5559119d-2f78-4b6a-ba5e-cf82dc0f96d5/1f4c0b9f-5bf8-4b5d-8399-924bb84e544e"
-					(reference "U301")
+			(project "cnc_som_gd"
+				(path "/7791860f-fde9-47a8-871d-4ae8b40f7a3a/6889d85a-cc99-4cff-a3b3-e67b3a24c524"
+					(reference "U4")
 					(unit 1)
 				)
 			)

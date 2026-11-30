@@ -4,6 +4,16 @@
 	(generator_version "10.0")
 	(uuid "237964bd-340d-425a-8645-38da478e9e2d")
 	(paper "A4")
+	(title_block
+		(title "Driver PAP - A4988")
+		(date "2026-11-30")
+		(rev "1.0.0")
+		(company "UTN FRC")
+		(comment 1 "Angelo Prieto")
+		(comment 2 "Franco Palombo")
+		(comment 3 "Gaston Grasso")
+		(comment 4 "CNC")
+	)
 	(lib_symbols
 		(symbol "Samacsys:61300621121"
 			(exclude_from_sim no)
@@ -2047,7 +2057,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "12ffaa07-45dc-4ed5-a1d8-33b3236446a7")
-		(property "Reference" "U3"
+		(property "Reference" "U201"
 			(at 134.62 73.025 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2202,15 +2212,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "U4")
+					(reference "U301")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "U5")
+					(reference "U401")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "U3")
+					(reference "U201")
 					(unit 1)
 				)
 			)
@@ -2228,7 +2238,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1bdd61d3-4e41-47fc-909f-dc6f2ef022d0")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR0204"
 			(at 113.03 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2289,15 +2299,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR041")
+					(reference "#PWR0304")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR052")
+					(reference "#PWR0404")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR030")
+					(reference "#PWR0204")
 					(unit 1)
 				)
 			)
@@ -2315,7 +2325,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2b63b359-48eb-4dae-a965-a2390ccaae9a")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR0205"
 			(at 113.03 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -2376,15 +2386,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR042")
+					(reference "#PWR0305")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR053")
+					(reference "#PWR0405")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR031")
+					(reference "#PWR0205")
 					(unit 1)
 				)
 			)
@@ -2402,7 +2412,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2d650003-9583-4cc8-a32f-55e5df347eef")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR0202"
 			(at 175.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2462,15 +2472,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR039")
+					(reference "#PWR0302")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR050")
+					(reference "#PWR0402")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR028")
+					(reference "#PWR0202")
 					(unit 1)
 				)
 			)
@@ -2488,7 +2498,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3315fbf2-8b1a-4b42-bc8e-f76cc7c89600")
-		(property "Reference" "C1"
+		(property "Reference" "C201"
 			(at 178.435 73.3568 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2661,15 +2671,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "C3")
+					(reference "C301")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "C5")
+					(reference "C401")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "C1")
+					(reference "C201")
 					(unit 1)
 				)
 			)
@@ -2686,7 +2696,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "356a5046-e62f-446e-8f98-74e564d70d3f")
-		(property "Reference" "J5"
+		(property "Reference" "J201"
 			(at 175.895 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2843,15 +2853,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "J7")
+					(reference "J301")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "J9")
+					(reference "J401")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "J5")
+					(reference "J201")
 					(unit 1)
 				)
 			)
@@ -2869,7 +2879,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3612578f-323b-454e-9aa3-62f4f7a121cc")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR0203"
 			(at 153.67 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2930,15 +2940,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR040")
+					(reference "#PWR0303")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR051")
+					(reference "#PWR0403")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR029")
+					(reference "#PWR0203")
 					(unit 1)
 				)
 			)
@@ -2956,7 +2966,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5f115c35-1de0-422b-ae04-8e32d755f19a")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR0211"
 			(at 152.4 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -3016,15 +3026,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR048")
+					(reference "#PWR0311")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR059")
+					(reference "#PWR0411")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR037")
+					(reference "#PWR0211")
 					(unit 1)
 				)
 			)
@@ -3042,7 +3052,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "80a5ddc7-98c6-4f73-85a1-89decafc09f2")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR0207"
 			(at 97.79 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -3103,15 +3113,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR044")
+					(reference "#PWR0307")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR055")
+					(reference "#PWR0407")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR033")
+					(reference "#PWR0207")
 					(unit 1)
 				)
 			)
@@ -3129,7 +3139,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fc807f2-e152-4240-a762-d2fc0d3f9d5d")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR0206"
 			(at 97.79 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -3190,15 +3200,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR043")
+					(reference "#PWR0306")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR054")
+					(reference "#PWR0406")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR032")
+					(reference "#PWR0206")
 					(unit 1)
 				)
 			)
@@ -3216,7 +3226,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a69c1778-669c-410c-9c17-2edc35c8a45c")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR0209"
 			(at 199.39 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -3276,15 +3286,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR046")
+					(reference "#PWR0309")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR057")
+					(reference "#PWR0409")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR035")
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -3302,7 +3312,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c3a0184c-fa71-455a-98d6-39ba12aec160")
-		(property "Reference" "C2"
+		(property "Reference" "C202"
 			(at 161.29 72.3899 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3463,15 +3473,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "C4")
+					(reference "C302")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "C6")
+					(reference "C402")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "C2")
+					(reference "C202")
 					(unit 1)
 				)
 			)
@@ -3489,7 +3499,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cfce96c1-ed61-43ad-acba-60570da7a393")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR0208"
 			(at 194.31 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3549,15 +3559,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR045")
+					(reference "#PWR0308")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR056")
+					(reference "#PWR0408")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR034")
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -3575,7 +3585,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d031c150-8403-4e50-8b8c-7575df04ab0c")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR0210"
 			(at 97.79 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3636,15 +3646,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR047")
+					(reference "#PWR0310")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR058")
+					(reference "#PWR0410")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR036")
+					(reference "#PWR0210")
 					(unit 1)
 				)
 			)
@@ -3662,7 +3672,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dfea99d4-c7da-405d-8bc2-472a3786f3e7")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR0201"
 			(at 157.48 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -3722,15 +3732,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "#PWR038")
+					(reference "#PWR0301")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "#PWR049")
+					(reference "#PWR0401")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "#PWR027")
+					(reference "#PWR0201")
 					(unit 1)
 				)
 			)
@@ -3748,7 +3758,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fea4a534-96ca-4541-89a0-7b9b8b8bb856")
-		(property "Reference" "J6"
+		(property "Reference" "J202"
 			(at 104.14 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3908,15 +3918,15 @@
 		(instances
 			(project "cnc_driverboard"
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/482ef471-5ed6-4bcd-b499-aa52272d99ae"
-					(reference "J8")
+					(reference "J302")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/8bfccdcc-9dda-47ba-adca-7402a21d21ab"
-					(reference "J10")
+					(reference "J402")
 					(unit 1)
 				)
 				(path "/137db5f0-82c6-4bbe-b609-866b441767e8/fa7b67a2-c4ea-4b8c-8193-ebbc4f30348b"
-					(reference "J6")
+					(reference "J202")
 					(unit 1)
 				)
 			)

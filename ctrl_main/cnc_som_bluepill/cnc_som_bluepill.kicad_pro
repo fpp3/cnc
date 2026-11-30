@@ -508,7 +508,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "cnc_mainboard.kicad_pro",
+    "filename": "cnc_som_bluepill.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -706,42 +706,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "cnc_mainboard.kicad_sch",
-        "name": "Raíz",
+        "filename": "cnc_som_bluepill.kicad_sch",
+        "name": "cnc_som_bluepill",
         "uuid": "babe01e8-b5e3-4e64-9941-eb5b274d4891"
       }
     ],
-    "used_designators": "H501-502,SW1,SW201,SW501,J1-3,J101,J201-207,J301-315,J501-502,J601-614,#PWR1-16,#PWR201-239,#PWR301-315,Y1-2,Y201-202,Y501-502,JP301,JP601,R1-3,R201-210,R301-305,R501-510,R601-604,D1-2,D201-208,D501-507,C1-8,C201-220,C301-303,C501-520,C601-603,U1-5,U201-203,U301,U501-503,U601",
-    "variants": [
-      {
-        "name": "GD32F103RCT6"
-      }
-    ]
+    "used_designators": "U1-5,U101-102,U201-203,U301,U501-503,U601,C1-8,C101-106,C201-220,C301-303,C501-520,C601-603,D1-2,D101-107,D201-208,D501-507,R1-3,R101-104,R201-210,R301-305,R501-510,R601-604,JP301,JP601,Y1-2,Y201-202,Y501-502,#PWR1-16,#PWR101-125,#PWR201-239,#PWR301-315,J1-3,J101-105,J201-207,J301-315,J501-503,J601-614,SW1,SW201,SW501,H101-102,H501-502",
+    "variants": []
   },
   "sheets": [
     [
       "babe01e8-b5e3-4e64-9941-eb5b274d4891",
-      "Raíz"
-    ],
-    [
-      "5559119d-2f78-4b6a-ba5e-cf82dc0f96d5",
-      "Core Board GD32F103RCT6"
-    ],
-    [
-      "1f4c0b9f-5bf8-4b5d-8399-924bb84e544e",
-      "Connectors"
-    ],
-    [
-      "ffe06a47-8b7a-4950-b259-527e9c8b21c3",
-      "Carrier Board"
-    ],
-    [
-      "f2001c80-46dc-4a07-aa46-bcfa566b6261",
-      "Core Board Bluepill"
-    ],
-    [
-      "cf0143d0-3794-48a6-b686-53ce9a31721c",
-      "Connectors"
+      "cnc_som_bluepill"
     ]
   ],
   "text_variables": {},

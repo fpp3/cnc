@@ -264,7 +264,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.0.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -558,7 +558,7 @@
   "schematic": {
     "annotate_start_num": 0,
     "annotation": {
-      "method": 0,
+      "method": 1,
       "sort_order": 1
     },
     "bom_export_filename": "${PROJECTNAME}.csv",
@@ -835,7 +835,7 @@
         "uuid": "137db5f0-82c6-4bbe-b609-866b441767e8"
       }
     ],
-    "used_designators": "R1-10,D1,C1-13,#PWR1-80,J1-20,Q1-2,U1-7",
+    "used_designators": "U1-7,U101-102,U201,U301,U401,Q1-2,Q101-102,J1-20,J101-104,J201-202,J301-302,J401-402,J501-502,J601-602,J701-702,#PWR1-80,#PWR101-128,#PWR201-211,#PWR301-311,#PWR401-411,#PWR501-505,#PWR601-605,#PWR701-705,C1-13,C201-202,C301-302,C401-402,C501,C601,C701,D1,D101,R1-10,R101-106,R501,R601,R701",
     "variants": []
   },
   "sheets": [

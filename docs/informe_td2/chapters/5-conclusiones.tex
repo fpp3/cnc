@@ -1,0 +1,45 @@
+\chapter{Conclusiones y Continuidad del Proyecto}
+
+El desarrollo llevado a cabo en el marco de Técnicas Digitales II permitió validar la factibilidad y eficacia de una
+arquitectura de tiempo real para el control de una máquina herramienta CNC de tres ejes. A pesar de haber debido
+restringir el alcance físico y funcional inmediato, el núcleo de software implementado responde plenamente a las
+exigencias teóricas y metodológicas de la asignatura.
+
+\section{Cumplimiento de Objetivos}
+
+La adopción de FreeRTOS demostró ser una decisión acertada frente al paradigma tradicional de bucle único:
+\begin{itemize}
+  \item \textbf{Determinismo Temporal:} La emisión de pulsos mediante el temporizador TIM2 gobernado por interrupciones
+    garantizó una cadencia precisa para los motores paso a paso, independientemente del volumen de tráfico serie o de
+    las operaciones de análisis sintáctico que se desarrollaban simultáneamente en tareas de menor prioridad.
+  \item \textbf{Seguridad Operativa y Tiempo de Respuesta:} La tarea \texttt{vEventManager}, al poseer la prioridad
+    más alta del sistema, asegura la detención de las etapas de potencia en menos de un ciclo de milisegundo ante la
+    apertura de cualquiera de los sensores de límite, previniendo daños mecánicos en los carros y husillos.
+  \item \textbf{Modularidad del Código:} El desacoplamiento estricto por colas de mensajes y la separación entre la
+    capa de controladores (CMSIS/registros) y las tareas de aplicación posibilitaron evolución progresiva y
+    depuración ágil en el laboratorio.
+\end{itemize}
+
+\section{Proyección Futura}
+
+La vocación del equipo de trabajo es continuar con el desarrollo hasta completar la totalidad de las metas planteadas
+en el anteproyecto original. Las próximas fases de implementación contemplan:
+
+\begin{enumerate}
+  \item \textbf{Migración al Módulo Propio con GD32F103RCT6:} Gracias a la compatibilidad física del SOM, se
+    procederá a fabricar y montar la placa con el microcontrolador de 64 pines. Esto brindará un aumento del reloj
+    a $\SI{108}{\mega\hertz}$, cuadruplicará la memoria Flash disponible ($256\,\unit{\kilo\byte}$) y liberará los
+    terminales necesarios para los periféricos restantes.
+  \item \textbf{Integración del Almacenamiento Masivo:} Se añadirá el controlador para memorias SD a
+    través del bus SPI, permitiendo la carga y ejecución de archivos de mecanizado extensos sin depender de una
+    computadora conectada permanentemente por puerto serie.
+  \item \textbf{Desarrollo de la Interfaz HMI Local:} Se incorporará una pantalla gráfica y un codificador rotativo con
+    pulsador para posibilitar el desplazamiento manual de ejes (\textit{jogging}), la puesta a cero de piezas de trabajo
+    y la visualización autónoma de coordenadas.
+  \item \textbf{Perfilado de Velocidad con Rampas de Aceleración:} En el aspecto de software cinemático, se proyecta
+    implementar un planificador con rampas trapezoidales de aceleración y desaceleración en el gestor de cinemática,
+    optimizando la velocidad de avance efectiva sin riesgo de desprendimiento de pasos por inercia mecánica.
+\end{enumerate}
+
+En definitiva, la plataforma alcanzada constituye una base técnica sólida, verificada en banco de pruebas y
+plenamente escalable hacia la solución industrial propuesta en el anteproyecto.

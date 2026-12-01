@@ -1,0 +1,42 @@
+\chapter{Introducción}
+
+El presente informe documenta la implementación del firmware de control usando FreeRTOS para una máquina de control
+numérico computarizado (CNC) de tres ejes, orientada a la fabricación de circuitos impresos mediante fresado por
+aislamiento y mecanizado liviano.
+
+\section{Modificación del proyecto}
+
+En el anteproyecto se contempló una implementacioón integrada compuesta por una placa de control principal basada en el
+microcontrolador GD32F103RCT6, una interfaz humano-máquina (HMI) con pantalla y encoder rotativo, un lector de tarjetas
+SD para almacenamiento masivo de archivos de mecanizado, y un enlace serie para supervisión externa.
+
+No obstante, debido a las restricciones de tiempo y tomando la sugerencia de la profesora de la cátedra, se resolvió
+reducir el alcance de esta primera etapa funcional a los siguientes requerimientos:
+\begin{itemize}
+  \item Uso de la placa de desarrollo BluePill en lugar de la fabricación y montaje del módulo propio basado en el
+    GD32F103RCT6.
+  \item Adopción de un canal serie asíncrono (UART) como único medio de comando e intercambio de datos.
+  \item Postergación de la interfaz HMI gráfica local y del controlador de tarjeta SD para etapas posteriores.
+\end{itemize}
+
+\section{Aclaración sobre Asistencia de Inteligencia Artificial}
+
+Se deja constancia de que se recurrió al auxilio de herramientas de inteligencia artificial exclusivamente para el
+diseño y optimización de los algoritmos de cinemática y planificación de movimiento. En particular, la IA colaboró en la
+formulación de la interpolación lineal multi-eje basada en el algoritmo DDA (Digital Differential Analyzer) de Bresenham
+y en la deducción de relaciones temporales para la emisión determinística de pasos.
+
+Por otra parte, la totalidad de los controladores de periféricos (HAL y drivers de GPIO, temporizadores, interrupciones
+externas y UART), la arquitectura de tareas sobre el kernel FreeRTOS, los mecanismos de sincronización inter-proceso y
+la lógica de seguridad y eventos fueron realizados por los integrantes del grupo.
+
+\section{Objetivos puntuales}
+
+Como la propuesta abarca varias materias que requieren la presentacion de un trabajo practico integrador, se detallan a
+continuacion los objetivos específicos correspondientes a la materia:
+\begin{itemize}
+  \item Diseñar e integrar una arquitectura de software multitarea basada en FreeRTOS sobre arquitectura ARM Cortex-M3.
+  \item Desarrollar controladores a nivel de registro y biblioteca CMSIS para periféricos.
+  \item Implementar intercambio de datos bidireccional entre el sistema embebido y otro sistema.
+  \item Garantizar un comportamiento determinístico y seguro ante eventos asíncronos.
+\end{itemize}

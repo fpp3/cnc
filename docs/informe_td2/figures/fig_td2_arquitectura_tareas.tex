@@ -1,0 +1,104 @@
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  task/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=blue!70!black,
+    fill=blue!8,
+    thick,
+    minimum width=3.2cm,
+    minimum height=1.1cm,
+    inner xsep=5pt,
+    align=center
+  },
+  queue/.style={
+    rectangle,
+    draw=orange!80!black,
+    fill=orange!12,
+    thick,
+    minimum width=2.4cm,
+    minimum height=0.8cm,
+    inner xsep=4pt,
+    align=center,
+    font=\footnotesize\ttfamily
+  },
+  isr/.style={
+    rectangle,
+    rounded corners=2pt,
+    draw=red!70!black,
+    fill=red!8,
+    dashed,
+    thick,
+    minimum width=2.6cm,
+    minimum height=0.7cm,
+    align=center,
+    font=\footnotesize
+  },
+  hw/.style={
+    rectangle,
+    draw=gray!80!black,
+    fill=gray!12,
+    thick,
+    minimum width=2.8cm,
+    minimum height=0.75cm,
+    align=center
+  },
+  arrow/.style={-{Latex[length=2.3mm]}, thick, draw=blue!60!black},
+  sigarrow/.style={-{Latex[length=2.3mm]}, thick, dashed, draw=red!70!black},
+  txarrow/.style={-{Latex[length=2mm]}, thick, draw=orange!80!black}
+]
+
+  % Nivel Hardware inferior
+  \node[hw] (hw_uart) at (0, 0)    {USART1 (PA9/PA10)};
+  \node[hw] (hw_tim2) at (7.3, 0)  {TIM2 (Steps PaP)};
+  \node[hw] (hw_exti) at (11.7, 0) {EXTI0--2 (Límites)};
+
+  % Rutinas de interrupción (ISRs)
+  \node[isr] (isr_uart) at (0, 1.4)    {ISR USART1};
+  \node[isr] (isr_tim2) at (7.3, 1.4)  {ISR TIM2 (DDA)};
+  \node[isr] (isr_exti) at (11.7, 1.4) {ISR EXTI0--2};
+
+  % Columna izquierda: IOManager -> xGCodeLineQueue -> GInterpreter
+  \node[task]  (t_ioman)   at (0, 3.2) {\textbf{vIOManager}\\Prio: 2 | Stack: 2048\,B};
+  \node[queue] (q_gcode)   at (0, 5.2) {xGCodeLineQueue\\(4 elementos)};
+  \node[task]  (t_ginterp) at (0, 7.2) {\textbf{vGInterpreter}\\Prio: 3 | Stack: 2048\,B};
+
+  % Fila superior de procesamiento: GInterpreter -> xMotionQueue -> KinemManager
+  \node[queue] (q_motion)  at (3.65, 7.2) {xMotionQueue\\(4 elementos)};
+  \node[task]  (t_kinem)   at (7.3, 7.2)  {\textbf{vKinemManager}\\Prio: 4 | Stack: 1024\,B};
+
+  % EventManager en nivel intermedio derecho para despejar flecha de seguridad
+  \node[task]  (t_evenman) at (11.7, 4.4) {\textbf{vEventManager}\\Prio: 5 | Stack: 512\,B};
+
+  % Cola de transmisión centralizada en bus superior
+  \node[queue, minimum width=3.0cm] (q_tx) at (7.3, 9.8) {xTxMsgQueue\\(8 elementos)};
+
+  % Conexiones Hardware -> ISR
+  \draw[arrow] (hw_uart) -- (isr_uart);
+  \draw[arrow] (hw_tim2) -- (isr_tim2);
+  \draw[arrow] (hw_exti) -- (isr_exti);
+
+  % Conexiones ISR -> Tareas
+  \draw[arrow] (isr_uart) -- node[right, font=\scriptsize] {\texttt{xUartRxQueue}} (t_ioman);
+  \draw[sigarrow] (isr_tim2) -- node[left, pos=0.38, font=\scriptsize] {\texttt{TaskNotifyGive}} (t_kinem);
+  \draw[sigarrow] (isr_exti) -- node[right, pos=0.45, font=\scriptsize] {\texttt{xTaskNotify}} (t_evenman);
+
+  % Flujo principal de comandos
+  \draw[arrow] (t_ioman) -- (q_gcode);
+  \draw[arrow] (q_gcode) -- (t_ginterp);
+  \draw[arrow] (t_ginterp) -- (q_motion);
+  \draw[arrow] (q_motion) -- (t_kinem);
+
+  % Acción de seguridad desde EventManager hacia KinemManager / Drivers
+  \draw[sigarrow, red!80!black] (t_evenman.west) -- (8.3, 4.4) -- node[right=3pt, pos=0.60, font=\scriptsize, align=left] {\texttt{stepper\_stop()}\\\texttt{spindle\_set(0)}} ([xshift=1.0cm]t_kinem.south);
+
+  % Bus colector hacia cola TX (IOManager centralizado)
+  \draw[txarrow] (t_ginterp.north) -- (0, 8.6) -| ([xshift=-0.8cm]q_tx.south);
+  \draw[txarrow] (t_kinem.north) -- (q_tx.south);
+  \draw[txarrow] (t_evenman.north) -- (11.7, 8.6) -| ([xshift=0.8cm]q_tx.south);
+  \node[font=\scriptsize, text=orange!80!black, above=1pt] at (3.65, 8.6) {\texttt{ioman\_send\_msg()}};
+
+  % Retorno desde cola TX hacia vIOManager
+  \draw[txarrow] (q_tx.west) -- (-2.25, 9.8) node[pos=0.5, above, font=\scriptsize, text=orange!80!black] {Mensajes serie centralizados} |- (t_ioman.west);
+
+\end{tikzpicture}

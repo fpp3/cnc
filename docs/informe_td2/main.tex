@@ -1,0 +1,75 @@
+\documentclass[]{informeutn}
+
+% Paquetes complementarios
+\usepackage{csquotes}
+\usepackage[backend=bibtex, style=alphabetic, sorting=ynt]{biblatex}
+\addbibresource{fuentes.bib}
+\usepackage{siunitx}
+\DeclareSIUnit\baud{baud}
+\DeclareSIUnit\paso{paso}
+\DeclareSIUnit\pasos{pasos}
+\usepackage{circuitikz}
+\usetikzlibrary{arrows, arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% Configuración de colores y estilos para listados de código C
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+\lstdefinestyle{customcode}{
+  backgroundcolor=\color{gray!8},
+  basicstyle=\scriptsize\ttfamily,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{mygreen},
+  frame=single,
+  keepspaces=true,
+  keywordstyle=\color{blue},
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\tiny\color{mygray},
+  rulecolor=\color{black!30},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  stringstyle=\color{mymauve},
+  tabsize=2
+}
+\lstset{style=customcode}
+
+\materia{Técnicas Digitales II}
+\titulo{Trabajo Practico Integrador}
+\subtitulo{Control Numerico Computarizado}
+\comision{4R2}
+\autores{
+  Gastón Grasso -- 401892\\
+  Franco Palombo -- 401910\\
+  Angelo Prieto -- 401012
+}
+\fecha{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\setcounter{page}{1}
+\thispagestyle{plain}
+
+\input{chapters/1-introduccion.tex}
+\input{chapters/2-arquitectura_rtos.tex}
+\input{chapters/3-drivers_perifericos.tex}
+\input{chapters/4-hardware_esquematicos.tex}
+\input{chapters/5-conclusiones.tex}
+
+\nocite{*}
+\printbibliography[heading=bibnumbered, title={Fuentes}]
+
+\input{chapters/6-anexos.tex}
+\input{chapters/7-anexo_esquematicos.tex}
+
+\end{document}

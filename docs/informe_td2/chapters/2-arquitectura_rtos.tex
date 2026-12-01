@@ -1,0 +1,106 @@
+\chapter{Arquitectura del Sistema en Tiempo Real}
+
+La generación de trayectorias en una máquina CNC impone restricciones temporales estrictas: la emisión de pulsos a
+los controladores de motor deben ser precisos y uniformes para prevenir pérdidas de paso y vibraciones
+mecánicas, al tiempo que el sistema debe procesar comandos y responder de forma inmediata ante eventos de
+alarma. Para satisfacer estos requerimientos sin recurrir a un (\textit{super-loop}), se
+adoptó el uso de FreeRTOS.
+
+\section{Diseño y Partición de Tareas}
+
+El firmware organiza sus responsabilidades en cuatro tareas independientes desacopladas por colas y notificaciones
+directas, jerarquizadas según su criticidad temporal:
+
+\begin{enumerate}
+  \item \textbf{Gestor de Eventos y Seguridad (vEventManager -- Prioridad 5):} Es la tarea de mayor prioridad del
+    sistema. Permanece bloqueada a la espera de notificaciones directas enviadas desde las rutinas de servicio de
+    interrupción de los finales de carrera (EXTI). Ante una colisión o activación inesperada de un sensor, desaloja
+    a cualquier otra tarea, detiene el temporizador de pasos, apaga el husillo y conmuta la máquina al estado de
+    alarma.
+  \item \textbf{Gestor Cinemático (vKinemManager -- Prioridad 4):} Extrae las órdenes de movimiento procesadas desde la
+    cola \texttt{xMotionQueue}, convierte las coordenadas cartesianas en pasos enteros de motor considerando la
+    resolución de cada eje, y configura el generador de pulsos. Durante la ejecución de un bloque se bloquea en espera
+    de una notificación emitida por la ISR del temporizador TIM2 al completar los pasos.
+  \item \textbf{Intérprete de Código G (vGInterpreter -- Prioridad 3):} Analiza las cadenas de texto recibidas desde la
+    cola \texttt{xGCodeLineQueue}. Mantiene el estado actual del sistema, valida la sintaxis y construye estructuras
+    \texttt{MotionCommand\_t}. Asimismo, atiende las consultas de estado en tiempo real generando el reporte
+    correspondiente.
+  \item \textbf{Gestor de Entrada/Salida (vIOManager -- Prioridad 2):} Centraliza la comunicación serie por USART1.
+    Recibe caracteres individuales desde la ISR mediante una cola interna, ensambla las instrucciones en búferes de
+    texto y drena la cola de mensajes salientes \texttt{xTxMsgQueue}.
+\end{enumerate}
+
+En la figura~\ref{fig.td2:arquitectura_tareas} se detalla la interacción entre las cuatro tareas, los mecanismos de
+sincronización y los controladores de periféricos.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/fig_td2_arquitectura_tareas.tex}
+  \caption{Diagrama en bloques de las tareas del sistema.}
+  \label{fig.td2:arquitectura_tareas}
+\end{figure}
+
+\section{Comunicación entre tareas}
+
+Para evitar condiciones de carrera y accesos concurrentes no controlados sobre los periféricos, se definieron tres
+colas de mensajes principales:
+\begin{itemize}
+  \item \texttt{xGCodeLineQueue}: Cola de 4 elementos de tipo \texttt{GCodeLine\_t} ($80\,\unit{\byte}$ por elemento),
+    empleada para transferir líneas completas de código G desde el gestor de entrada/salida hacia el intérprete.
+  \item \texttt{xMotionQueue}: Cola de 4 elementos de tipo \texttt{MotionCommand\_t}, encargada de suministrar las
+    órdenes cinemáticas validadas desde el intérprete hacia el gestor cinemático.
+  \item \texttt{xTxMsgQueue}: Cola de 8 elementos de tipo \texttt{IOMsg\_t} ($96\,\unit{\byte}$ por elemento). Todas
+    las tareas del sistema dirigen sus mensajes informativos y respuestas serie exclusivamente a esta cola,
+    asegurando que únicamente el gestor de entrada/salida interactúe directamente con el periférico USART1.
+\end{itemize}
+
+Para la sincronización entre interrupciones y tareas se emplearon notificaciones directas a tarea:
+\begin{itemize}
+  \item La ISR del temporizador TIM2 ejecuta \texttt{vTaskNotifyGiveFromISR()} para desbloquear a \texttt{vKinemManager}
+    cuando finaliza la ráfaga de pulsos del interpolador o cuando se interrumpe un avance durante el ciclo de búsqueda
+    de ceros.
+  \item Las rutinas de interrupción externa (EXTI0 a EXTI2) invocan \texttt{xTaskNotifyFromISR()} enviando una
+    máscara de bits hacia \texttt{vEventManager} para señalar el eje causante del evento.
+\end{itemize}
+
+\subsection{Notificaciones de Tarea}
+
+Dado que FreeRTOS ofrece semáforos binarios como primitivas clásicas de sincronización, resulta pertinente justificar la
+adopción de notificaciones directas a tarea en las rutas críticas de interrupción. Si bien ambos mecanismos permiten
+bloquear una tarea hasta que ocurra un evento en una ISR o en otra tarea, difieren en su implementación interna,
+sobrecarga temporal y alcance funcional:
+
+\begin{itemize}
+  \item Transferencia de información asociada: un semáforo binario únicamente transmite la ocurrencia del evento sin
+    datos adjuntos; distinguir tres finales de carrera exigiría tres semáforos independientes o un grupo de eventos. En
+    cambio, \texttt{xTaskNotifyFromISR()} permite modificar los $32\,\unit{bits}$ del valor de notificación mediante
+    operaciones atómicas de bits (\texttt{eSetBits}), permitiendo que \texttt{vEventManager} reciba en una sola llamada
+    tanto la señal de despertar como la máscara del eje disparado.
+  \item Restricción de topología: una notificación directa admite múltiples emisores pero solo una tarea receptora
+    fija (relación muchos a uno). Por esta razón no reemplaza a los \textit{mutex} para proteger recursos compartidos
+    entre varias tareas ni a las colas con búfer como \texttt{xMotionQueue} cuando se requiere almacenar múltiples tramas
+    en espera.
+\end{itemize}
+
+\section{Máquina de Estados Global y Monitoreo en Reposo}
+
+El estado operativo del equipo se gestiona mediante una máquina de estados finitos inspirada en el estándar Grbl,
+cuyas transiciones se ilustran en la figura~\ref{fig.td2:fsm_cnc}. Los estados definidos son:
+\begin{itemize}
+  \item \texttt{CNC\_STATE\_IDLE}: Máquina en reposo, lista para admitir instrucciones de movimiento o configuración.
+  \item \texttt{CNC\_STATE\_RUN}: Trayectoria interpolada en ejecución activa en los ejes.
+  \item \texttt{CNC\_STATE\_HOMING}: Proceso secuencial de referenciación de ceros máquina en desarrollo.
+  \item \texttt{CNC\_STATE\_ALARM}: Estado de bloqueo preventivo originado por la activación de un final de carrera. En
+    este estado se descartan nuevos comandos de movimiento hasta recibir la instrucción de desbloqueo (\texttt{\$X}).
+\end{itemize}
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/fig_td2_fsm_cnc.tex}
+  \caption{Diagrama de transiciones de la máquina de estados global.}
+  \label{fig.td2:fsm_cnc}
+\end{figure}
+
+Asimismo, se configuró el hook de inactividad de FreeRTOS (\texttt{vApplicationIdleHook}), la cual conmuta el LED de
+placa a $\SI{1}{\hertz}$ empleando la función no bloqueante \texttt{xTaskGetTickCount()}. Esto proporciona una señal
+visual inmediata de que el procesador cuenta con margen de cómputo libre y el planificador opera con normalidad.

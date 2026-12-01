@@ -1,0 +1,94 @@
+\chapter{Control de hardware}
+
+Para gestionar el hardware de la máquina CNC sin acoplar la lógica de aplicación a la complejidad de los registros del
+microcontrolador, se desarrolló una capa de controladores modulares basada en la biblioteca CMSIS. Estos controladores
+administran las líneas de entrada/salida, los temporizadores de precisión, las interrupciones externas y la interfaz de
+comunicaciones.
+
+\section{Controlador Genérico de GPIO}
+
+La configuración de cada pin digital depende de registros de control de $32$ bits (\texttt{CRL} y \texttt{CRH}), donde
+cada pin ocupa cuatro bits repartidos entre modo (\texttt{MODE}) y configuración (\texttt{CNF}). Con el propósito de
+evitar la duplicación de código y simplificar la lectura, se implementó una función genérica de configuración:
+
+\begin{lstlisting}[language=C, caption={Prototipo de la función de configuración genérica GPIO.}]
+void gpio_config_pin(GPIO_TypeDef *port, uint8_t pin, GpioMode_t mode, GpioSpeed_t speed);
+\end{lstlisting}
+
+Esta función habilita de forma automática el reloj del puerto en el registro \texttt{RCC->APB2ENR}, calcula la
+posición de desplazamiento correspondiente al pin y escribe los cuatro bits requeridos. Para los modos de entrada con
+resistencia interna (pull-up o pull-down), se comanda el registro \texttt{BSRR} fijando el estado inicial de la línea.
+
+En cambio, para las operaciones en tiempo de ejecución crítica dentro de las rutinas de interrupción (como la emisión
+de pulsos de paso o el cambio de dirección), se prescindió de funciones envolventes y se conservó el acceso directo a
+los registros atómicos \texttt{BSRR} y \texttt{BRR}.
+
+\section{Generador de Pulsos de Paso y Algoritmo DDA con TIM2}
+
+El accionamiento coordinado de los motores paso a paso de los tres ejes cartesianos se implementó en el controlador
+\texttt{stepper.c}. La emisión de pulsos está gobernada por el TIM2, configurado con un preescalador que establece una
+base de tiempo de $\SI{1}{\micro\second}$:
+\begin{equation}
+  \mathrm{PSC} = \frac{f_{\mathrm{CPU}}}{\SI{1}{\mega\hertz}} - 1 = \frac{\SI{72}{\mega\hertz}}{\SI{1}{\mega\hertz}} - 1 = 71
+\end{equation}
+
+El período de interrupción (\texttt{TIM2->ARR}) se calcula dinámicamente en función de la velocidad de avance
+solicitada (\textit{feedrate}, en $\unit{\milli\metre\per\minute}$) y la cantidad máxima de pasos requerida por el eje
+principal en cada segmento de trayectoria.
+
+Dentro de la rutina de servicio de interrupción \texttt{TIM2\_IRQHandler}, se ejecuta una variante tridimensional del
+algoritmo DDA (\textit{Digital Differential Analyzer}) de Bresenham. El algoritmo mantiene un
+acumulador de error para cada eje secundario respecto al eje guía (\texttt{max\_steps}):
+\begin{lstlisting}[language=C, caption={Núcleo de cálculo del algoritmo DDA multi-eje dentro de la ISR de TIM2.}]
+current_move.accumulator_x += current_move.total_steps_x;
+if (current_move.accumulator_x >= (int32_t)current_move.max_steps) {
+    current_move.accumulator_x -= current_move.max_steps;
+    step_x = true;
+}
+\end{lstlisting}
+
+Cuando un eje requiere avanzar, la interrupción eleva el terminal correspondiente (\texttt{STEP}) mediante el registro
+\texttt{BSRR}, sostiene el nivel alto durante un intervalo de retardo calibrado para asegurar un ancho de pulso superior
+a $t_{r_{min}} = 1\,\unit{\micro\second}$ (para los controladores PAP) y finalmente desciende el nivel de la señal. Al
+completarse los pasos previstos, el temporizador se desactiva y se notifica a la tarea cinemática \texttt{vKinemManager}
+para continuar con el siguiente bloque de movimiento.
+
+\section{PWM del Husillo con TIM3}
+
+El accionamiento del motor de la herramienta de corte requiere una señal modulada por ancho de pulsos
+(PWM) para dosificar la potencia entregada a través del transistor MOSFET de potencia de la placa controladora. Para
+ello se empleó el temporizador TIM3, configurado para operar a una frecuencia portadora de $\SI{1}{\kilo\hertz}$
+(período base de $1000\,\unit{\micro\second}$).
+
+A fin de mantener independencia respecto a la asignación de pines con función alternativa fija en el microcontrolador,
+la modulación se resolvió mediante interrupciones combinadas de desbordamiento (\texttt{TIM\_DIER\_UIE}) y comparación
+de canal (\texttt{TIM\_DIER\_CC1IE}):
+\begin{itemize}
+  \item La interrupción por desbordamiento (\texttt{TIM\_SR\_UIF}) establece el nivel activo en el pin de control
+    al inicio de cada ciclo.
+  \item La interrupción por comparación (\texttt{TIM\_SR\_CC1IF}) apaga la señal cuando el contador alcanza el valor de
+    ciclo de trabajo (\texttt{TIM3->CCR1}), escalado proporcionalmente a la instrucción recibida (\texttt{S0} a
+    \texttt{S1000}).
+\end{itemize}
+
+\section{Detección de Límites}
+
+Los interruptores de fin de carrera de los ejes X, Y y Z se conectaron a las líneas PA0, PA1 y PA2 respectivamente,
+empleando las resistencias de pull-up internas provistas por el microcontrolador. A través del registro
+\texttt{AFIO->EXTICR1}, estas líneas se enrutaron a los canales de interrupción externa EXTI0, EXTI1 y EXTI2,
+configuradas para disparar por flanco descendente (\texttt{EXTI->FTSR}).
+
+Para permitir el proceso de referenciación o búsqueda de ceros (\textit{homing}), se implementó un mecanismo de
+habilitación controlada (\texttt{limits\_set\_alarm\_enabled}). Durante el ciclo de homing, las alarmas se silencian
+temporalmente para permitir que los carros mecánicos hagan contacto físico con el interruptor y ejecuten el posterior
+retroceso de despegue. Durante la operación normal de mecanizado, en cambio, cualquier cierre de contacto dispara de
+manera inmediata la notificación hacia el gestor de eventos.
+
+\section{Comunicaciones Serie Asíncronas}
+
+La interfaz USART1 se configuró con una velocidad de transmisión de $\SI{115200}{\baud}$, formato de trama de 8 bits
+de datos, sin paridad y 1 bit de parada ($8\mathrm{N}1$), asignada a los terminales PA9 y PA10.
+
+La recepción opera bajo interrupción por registro de datos lleno (\texttt{USART\_CR1\_RXNEIE}), enviando cada carácter
+a la cola \texttt{xUartRxQueue}. Este esquema desacopla completamente el procesamiento de caracteres respecto a la
+tasa de transferencia, impidiendo la pérdida de datos incluso durante ráfagas continuas de datos.

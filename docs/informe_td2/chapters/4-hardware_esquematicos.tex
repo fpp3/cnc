@@ -1,0 +1,49 @@
+\chapter{Arquitectura de Hardware y Esquemáticos}
+
+El diseño de hardware del sistema de control se fundamenta en un esquema modular que separa el procesamiento digital
+de las etapas de potencia. Para lograr versatilidad entre la etapa de prototipado y el desarrollo final, se adoptó el
+concepto de módulo en placa (SOM, \textit{System On Module}), donde el microcontrolador y sus componentes esenciales
+para su funcionamiento se montan sobre una placa extraíble que se inserta en la placa base principal.
+
+\section{Concepto de Módulo en Placa (SOM) y Compatibilidad de Pines}
+
+La placa principal (\textit{cnc\_mainboard}) dispone de un conector que define la interfaz con el
+procesador. El pinout se diseñó de manera que admita dos configuraciones de control idénticas a nivel lógico:
+
+\begin{enumerate}
+  \item \textbf{Módulo de Evaluación BluePill:} Emplea la placa comercial con el microcontrolador STM32F103C8T6. Esta
+    variante permitió poner a punto el software de tiempo real y validar el accionamiento electromecánico en el plazo
+    fijado para la asignatura.
+  \item \textbf{Módulo Propio con GD32F103RCT6:} Módulo diseñado en KiCad con el microcontrolador GD32F103RCT6. Este
+    diseño responde al objetivo trazado en el anteproyecto de integrar un procesador reciclado con mayor margen de
+    terminales para la posterior incorporación del lector SD y la interfaz gráfica HMI.
+\end{enumerate}
+
+\section{Estructura de Circuitos y Esquemáticos}
+
+El diseño de los circuitos impresos se estructuró en hojas jerárquicas dentro de KiCad. Se adjuntaron las hojas de los
+esquematicos como anexo al final del informe (Capítulo~\ref{sec.td2:anexo_esquematicos})
+
+\section{Implementación}
+
+En la figura~\ref{fig.td2:fotos_sistema} se ilustran las placas electrónicas ensambladas y montadas en el banco de
+pruebas durante los ensayos de validación del firmware en el laboratorio.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/crkt_som_bluepill.jpg}
+    \caption{Placa de control con módulo BluePill montado.}
+    \label{fig.td2:foto_control}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/crkt_driveborad.jpg}
+    \caption{Placa de potencia con controladores PaP y cableado.}
+    \label{fig.td2:foto_potencia}
+  \end{subfigure}
+  \caption{Registro fotográfico de las placas electrónicas del sistema de control CNC.}
+  \label{fig.td2:fotos_sistema}
+\end{figure}

@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  state/.style={
+    circle,
+    draw=blue!70!black,
+    fill=blue!8,
+    thick,
+    minimum size=2.0cm,
+    align=center
+  },
+  alarm_state/.style={
+    circle,
+    draw=red!70!black,
+    fill=red!10,
+    thick,
+    minimum size=2.0cm,
+    align=center
+  },
+  trans/.style={
+    -{Latex[length=2.5mm]},
+    thick,
+    draw=blue!60!black
+  },
+  alarm_trans/.style={
+    -{Latex[length=2.5mm]},
+    thick,
+    draw=red!70!black,
+    dashed
+  }
+]
+
+  \node[state]       (idle)  at (0, 0)     {\textbf{IDLE}\\(Reposo)};
+  \node[state]       (home)  at (0, 3.6)   {\textbf{HOMING}\\(Referencia)};
+  \node[state]       (run)   at (5.8, 0)   {\textbf{RUN}\\(Movimiento)};
+  \node[alarm_state] (alarm) at (2.9, -4.0) {\textbf{ALARM}\\(Bloqueo)};
+
+  % Transiciones IDLE <-> HOMING
+  \draw[trans] (idle) to[bend left=24] node[left, font=\footnotesize] {Comando \texttt{G28}} (home);
+  \draw[trans] (home) to[bend left=24] node[right, font=\footnotesize] {Homing OK} (idle);
+
+  % Transiciones IDLE <-> RUN
+  \draw[trans] (idle) to[bend left=18] node[above, font=\footnotesize] {Comando \texttt{G0}/\texttt{G1}} (run);
+  \draw[trans] (run)  to[bend left=18] node[below, font=\footnotesize] {Fin de trayectoria} (idle);
+
+  % Transiciones hacia ALARM
+  \draw[alarm_trans] (run)  to[bend left=22] node[below right, font=\footnotesize, text=red!80!black, align=left] {Límite activado\\(EXTI)} (alarm);
+  \draw[alarm_trans] (idle) to[bend left=10] node[right, pos=0.60, xshift=3pt, font=\footnotesize, text=red!80!black, align=left] {Límite\\inesperado} (alarm);
+
+  % Recuperación de alarma hacia IDLE (curvatura exterior izquierda)
+  \draw[trans, draw=green!60!black] (alarm) to[bend left=38] node[below left, font=\footnotesize, text=green!50!black, align=right] {Comando \texttt{\$X}\\(Desbloqueo)} (idle);
+
+\end{tikzpicture}

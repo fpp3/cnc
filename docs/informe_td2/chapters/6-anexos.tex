@@ -1,0 +1,67 @@
+\chapter{Anexos y Repositorio de Código}
+
+\section{Repositorio Oficial de Código Fuente}
+
+Con el fin de preservar la legibilidad del documento y evitar la inclusión de miles de líneas de código fuente en
+formato impreso, la totalidad de los archivos de diseño electrónico (KiCad 9) y el firmware completo en lenguaje C
+para FreeRTOS se encuentran versionados y disponibles públicamente en el repositorio Git del proyecto:
+
+\begin{center}
+  \fbox{\parbox{0.88\linewidth}{
+    \centering\vspace{0.2cm}
+    \textbf{Repositorio Git del Proyecto CNC:}\\
+    \url{https://github.com/fpp3/cnc}\vspace{0.2cm}
+  }}
+\end{center}
+
+\subsection{Estructura de Directorios del Firmware}
+El código embebido se organiza en el directorio \texttt{fw/} bajo la siguiente distribución modular:
+\begin{itemize}
+  \item \texttt{fw/include/}: Archivos de cabecera generales y configuración
+    (\texttt{CNCTasks.h}, \texttt{CNCConfig.h}, \texttt{FreeRTOSConfig.h}).
+  \item \texttt{fw/include/drivers/}: Interfaces de controladores de bajo nivel (\texttt{gpio.h},
+    \texttt{uart.h}, \texttt{stepper.h}, \texttt{limits.h}, \texttt{spindle.h}).
+  \item \texttt{fw/src/}: Archivo principal (\texttt{main.c}) y desarrollo de las cuatro tareas
+    (\texttt{CNCioman.c}, \texttt{CNCginterpreter.c}, \texttt{CNCkinemman.c}, \texttt{CNCevenman.c}).
+  \item \texttt{fw/src/drivers/}: Implementación de los controladores a nivel de registro y CMSIS.
+  \item \texttt{fw/FreeRTOS/}: Núcleo y archivos fuente del kernel de tiempo real FreeRTOS.
+  \item \texttt{fw/CMSIS/}: Archivos de inicio (\textit{startup}), tabla de vectores y registros del STM32F103.
+  \item \texttt{fw/Makefile}: Automatización de compilación con la herramienta cruzada \texttt{arm-none-eabi-gcc}.
+\end{itemize}
+
+\section{Conjunto de Comandos G-Code e Interfaz de Control Soportada}
+
+En la tabla~\ref{tab.td2:comandos} se detalla el conjunto de instrucciones admitidas por el analizador sintáctico
+implementado en \texttt{vGInterpreter}.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \begin{tabular}{llp{7.5cm}}
+    \hline
+    \textbf{Comando} & \textbf{Categoría} & \textbf{Descripción Funcional} \\
+    \hline
+    \texttt{G0 X... Y... Z...} & Cinemática & Posicionamiento rápido no interpolado a velocidad máxima (\SI{1200}{\milli\metre\per\minute}). \\
+    \texttt{G1 X... Y... Z... F...} & Cinemática & Movimiento lineal interpolado triaxial a velocidad de avance programada (\textit{feedrate}). \\
+    \texttt{G28} & Cinemática & Ciclo secuencial de búsqueda de referencias físicas de máquina (\textit{homing}). \\
+    \texttt{G90} & Modal & Establece el sistema de coordenadas en modo absoluto. \\
+    \texttt{G91} & Modal & Establece el sistema de coordenadas en modo relativo incremental. \\
+    \texttt{M3 S...} & Herramienta & Enciende el husillo con velocidad configurada mediante modulación PWM ($0$ a $1000$). \\
+    \texttt{M5} & Herramienta & Apaga inmediatamente el husillo (\textit{duty cycle} del $0\%$). \\
+    \texttt{M17} & Potencia & Habilita la excitación de potencia de los motores paso a paso. \\
+    \texttt{M18 / M84} & Potencia & Deshabilita los controladores de motor, dejando los ejes libres. \\
+    \texttt{?} & Tiempo Real & Consulta instantánea del estado de la máquina, coordenadas y velocidad sin esperar fin de línea. \\
+    \texttt{\$X} & Control & Desbloquea la máquina y borra el estado de alarma (\texttt{ALARM}) tras una colisión. \\
+    \hline
+  \end{tabular}
+  \caption{Instrucciones y comandos soportados por el firmware de control CNC.}
+  \label{tab.td2:comandos}
+\end{table}
+
+El formato de respuesta en tiempo real al comando \texttt{?} cumple con el estándar de comunicación de Grbl:
+\begin{center}
+  \texttt{<State|MPos:X,Y,Z|FS:Feed,Speed|Pn:XYZ>}
+\end{center}
+donde \texttt{State} indica el estado de la máquina (\textit{Idle}, \textit{Run}, \textit{Home} o \textit{Alarm}),
+\texttt{MPos} representa la posición absoluta actual en milímetros con resolución de tres decimales, \texttt{FS} la
+velocidad de avance actual y las revoluciones programadas, y \texttt{Pn} los interruptores de límite activos.

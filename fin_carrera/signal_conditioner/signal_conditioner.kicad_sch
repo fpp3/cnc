@@ -2804,7 +2804,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Potentiometer"
+		(property "Value" "50k"
 			(at 133.35 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2921,7 +2921,7 @@
 				)
 			)
 		)
-		(property "Value" "220k"
+		(property "Value" "200k"
 			(at 181.61 22.86 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3422,7 +3422,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Potentiometer"
+		(property "Value" "50k"
 			(at 172.72 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3719,7 +3719,7 @@
 				)
 			)
 		)
-		(property "Value" "50k"
+		(property "Value" "100k"
 			(at 124.46 71.628 90)
 			(show_name no)
 			(do_not_autoplace no)

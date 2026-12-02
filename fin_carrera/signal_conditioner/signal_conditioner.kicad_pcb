@@ -1263,7 +1263,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Potentiometer"
+		(property "Value" "50k"
 			(at -2.54 3.67 90)
 			(layer "F.Fab")
 			(uuid "d029e87f-b1a4-4276-bd5e-e3946052359a")
@@ -2380,7 +2380,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Potentiometer"
+		(property "Value" "50k"
 			(at -2.54 3.67 90)
 			(layer "F.Fab")
 			(uuid "d8dd2e4c-e355-44a7-894a-ec4a004d5d95")
@@ -2643,7 +2643,7 @@
 				)
 			)
 		)
-		(property "Value" "50k"
+		(property "Value" "100k"
 			(at 1.27 2.37 90)
 			(layer "F.Fab")
 			(uuid "8778968f-3e42-4d58-b205-060243bd829c")
@@ -2814,7 +2814,7 @@
 				)
 			)
 		)
-		(property "Value" "220k"
+		(property "Value" "200k"
 			(at 2.54 2.37 0)
 			(layer "F.Fab")
 			(uuid "74f92973-d9a5-4bba-aa26-f218b295c029")

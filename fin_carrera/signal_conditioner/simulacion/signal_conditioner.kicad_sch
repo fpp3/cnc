@@ -2552,7 +2552,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "680n"
+		(property "Value" "10u"
 			(at 166.37 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)

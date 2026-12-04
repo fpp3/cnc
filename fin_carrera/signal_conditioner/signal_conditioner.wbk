@@ -22,11 +22,6 @@
       "showGrid": true,
       "traces": [
         {
-          "color": "rgb(166, 86, 40)",
-          "signal": "V(Net-_R11-Pad2_)",
-          "trace_type": 257
-        },
-        {
           "color": "rgb(255, 255, 51)",
           "signal": "V(Net-_R6-Pad2_)",
           "trace_type": 257
@@ -42,12 +37,16 @@
           "trace_type": 257
         },
         {
-          "color": "rgb(102, 194, 165)",
-          "signal": "V(Net-_U6-+_)",
-          "trace_type": 257
-        },
-        {
           "color": "rgb(55, 126, 184)",
+          "cursor1": {
+            "position": 0.05222707423580786,
+            "x_format": "3~s",
+            "y_format": "3~V"
+          },
+          "cursorD": {
+            "x_format": "3~s",
+            "y_format": "3~V"
+          },
           "signal": "V(Net-_U6--_)",
           "trace_type": 257
         }

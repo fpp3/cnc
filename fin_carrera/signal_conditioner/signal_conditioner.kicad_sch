@@ -2471,7 +2471,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6002-xMC"
+		(property "Value" "MC33202"
 			(at 177.8 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2492,7 +2492,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
 			(at 177.8 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -2503,7 +2503,7 @@
 				)
 			)
 		)
-		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz, DIP-8"
 			(at 177.8 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -3243,7 +3243,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6002-xMC"
+		(property "Value" "MC33202"
 			(at 128.27 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3264,7 +3264,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
 			(at 128.27 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3275,7 +3275,7 @@
 				)
 			)
 		)
-		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz, DIP-8"
 			(at 128.27 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3617,7 +3617,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6002-xMC"
+		(property "Value" "MC33202"
 			(at 212.09 44.4499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3639,7 +3639,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
 			(at 213.36 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -3650,7 +3650,7 @@
 				)
 			)
 		)
-		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz, DIP-8"
 			(at 213.36 43.18 0)
 			(hide yes)
 			(show_name no)

@@ -3156,7 +3156,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6002-xMC"
+		(property "Value" "MC33202"
 			(at 3.81 11.475 0)
 			(layer "F.Fab")
 			(uuid "1c7073a9-10e5-438b-b5e7-083fc20eda98")
@@ -3167,7 +3167,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3178,7 +3178,7 @@
 				)
 			)
 		)
-		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz, DIP-8"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

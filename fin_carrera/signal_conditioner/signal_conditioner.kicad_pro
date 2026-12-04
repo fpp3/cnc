@@ -41,7 +41,7 @@
         "pads": {
           "drill": 0.75,
           "height": 2.5,
-          "width": 2.5
+          "width": 1.25
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -691,7 +691,7 @@
         "uuid": "0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
       }
     ],
-    "used_designators": "#FLG1-2,#GND1-9,#GND11-20,#PWR1,#PWR14-21,C1,C3-7,D1,E1,J1-6,R1-12,RV1-2,R_in1,TP1-3,U1,U3-6,V1-5,V7,V9-12,V_SENS1",
+    "used_designators": "#FLG1-2,#GND1-9,#GND11-20,#PWR1,#PWR14-21,C1,C3-7,D1,E1,J1-7,JP1-3,R1-12,RV1-3,R_in1,SW1,TP1-3,U1,U3-6,V1-5,V7,V9-12,V_SENS1",
     "variants": []
   },
   "sheets": [

@@ -1,0 +1,52 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=1 by 2,
+    vertical sep=0.6cm,
+    x descriptions at=edge bottom
+  },
+  width=0.91\linewidth,
+  xmin=0, xmax=1000,
+  grid=both,
+  grid style={gray!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  legend style={font=\footnotesize, at={(0.02,0.96)}, anchor=north west, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}
+]
+
+\nextgroupplot[
+  height=5.2cm,
+  ylabel={Tensión [\si{\volt}]},
+  ymin=0, ymax=2.45,
+  title={Evolución temporal de la señal amplificada, referencia dinámica y salida del comparador}
+]
+  \addplot[blue!80!black, thick] table[x=t_ms, y=v_amp, col sep=comma] {sources/sim_full.csv};
+  \addlegendentry{$V_{\text{amp}}$ (Entrada inversora \texttt{U1B-})}
+
+  \addplot[orange!85!black, thick, dashed] table[x=t_ms, y=v_ref, col sep=comma] {sources/sim_full.csv};
+  \addlegendentry{$V_{\text{ref}}$ (PWM filtrado + histéresis \texttt{U1B+})}
+
+  \draw[red!70!black, dotted, thick] (axis cs:500,0) -- (axis cs:500,2.45);
+  \node[red!70!black, font=\scriptsize, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt]
+    at (axis cs:510,0.42) {Atascamiento ($t=\SI{500}{\milli\second}$)};
+
+  \draw[gray!70!black, dotted, thick] (axis cs:82,0) -- (axis cs:82,2.45);
+  \node[gray!60!black, font=\scriptsize, anchor=south west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:92,0.12) {Estabilización inicial};
+
+\nextgroupplot[
+  height=3.6cm,
+  xlabel={Tiempo [\si{\milli\second}]},
+  ylabel={$V_o$ [\si{\volt}]},
+  ymin=-0.25, ymax=3.75,
+  ytick={0, 1.65, 3.3}
+]
+  \addplot[green!55!black, very thick] table[x=t_ms, y=v_out, col sep=comma] {sources/sim_full.csv};
+  \addlegendentry{Salida digital $V_o$ (\texttt{EXTI} MCU)}
+
+  \draw[red!70!black, dotted, thick] (axis cs:500,-0.25) -- (axis cs:500,3.75);
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt]
+    at (axis cs:545,2.75) {Disparo limpio en $t=\SI{534.6}{\milli\second}$};
+
+\end{groupplot}
+\end{tikzpicture}

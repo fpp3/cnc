@@ -1,0 +1,50 @@
+\chapter{Simulación}
+
+\section{Modelo SPICE en KiCad}
+
+El circuito se validó en el simulador SPICE integrado de KiCad (\texttt{ngspice}) empleando el modelo oficial de fabricante \texttt{ONSEMI\_MC33201} (\texttt{MC33201.lib}) alimentado con fuente simple de $\SI{3.3}{\volt}$. Se fijaron los parámetros equivalentes a un punto de calibración típico del hardware: ganancia de la etapa amplificadora $A_v = 1 + \SI{125.8}{\kilo\ohm}/\SI{10}{\kilo\ohm} = 13.58$ (\texttt{R9} $= \SI{125.8}{\kilo\ohm}$), resistencia de histéresis \texttt{R11} $= \SI{220}{\kilo\ohm}$ ($H_{\text{teórico}} \approx \SI{143}{\milli\volt}$), y señal PWM \texttt{V3} de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$ a $\SI{10}{\kilo\hertz}$ con ciclo de trabajo $D = 42\%$ ($t_w = \SI{42}{\micro\second}$, $T = \SI{100}{\micro\second}$), lo que fija una referencia media nominal $V_{\text{ref}} = \SI{1.386}{\volt}$.
+
+Para reproducir fielmente las mediciones de osciloscopio de la Figura~\ref{fig.ea2:osc_entrada}, la señal de entrada se modeló mediante la suma serie de tres fuentes \texttt{VPULSE}:
+\begin{itemize}
+  \item \textbf{Nivel base (\texttt{V12}):} $\SI{17}{\milli\volt}$ para $t < \SI{500}{\milli\second}$ y escalón a $\SI{30}{\milli\volt}$ en $t = \SI{500}{\milli\second}$.
+  \item \textbf{Diente de sierra en marcha libre (\texttt{V7}):} rampa periódica de $\SI{0}{\volt}$ a $\SI{142}{\milli\volt}$ a $\SI{800}{\hertz}$ ($T = \SI{1.25}{\milli\second}$), resultando un valor medio inicial de $\SI{17}{\milli\volt} + \SI{71}{\milli\volt} = \SI{88}{\milli\volt}$.
+  \item \textbf{Incremento por atascamiento (\texttt{V5}):} rampa adicional de $\SI{108}{\milli\volt}$ a $\SI{800}{\hertz}$ activada en $t = \SI{500}{\milli\second}$, elevando la excursión total a $\SI{250}{\milli\volt}$ y el valor medio a $\SI{30}{\milli\volt} + \SI{125}{\milli\volt} = \SI{155}{\milli\volt}$.
+\end{itemize}
+
+\section{Respuesta Transitoria ante Atascamiento}
+
+La simulación transitoria de $\SI{1}{\second}$ con paso máximo de $\SI{10}{\micro\second}$ (\texttt{.tran 10u 1}) se exportó desde KiCad y se grafica en la Figura~\ref{fig.ea2:sim_transitorio}.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/fig_ea2_sim_transitorio.tex}
+  \caption{Simulación transitoria completa ($t \in [0, 1000]\,\si{\milli\second}$): señal amplificada $V_{\text{amp}}$, referencia con histéresis $V_{\text{ref}}$ y salida digital $V_o$.}
+  \label{fig.ea2:sim_transitorio}
+\end{figure}
+
+De los resultados obtenidos se destacan tres comportamientos clave:
+\begin{enumerate}
+  \item \textbf{Transitorio de arranque ($t < \SI{82}{\milli\second}$):} Como ambos capacitores (\texttt{C3} y \texttt{C6}) parten descargados, durante los primeros $\SI{82}{\milli\second}$ la entrada inversora supera momentáneamente a la referencia y $V_o$ inicia en $\SI{0}{\volt}$ hasta que el filtro PWM alcanza $V_{\text{ref}}$. Este resultado justifica incorporar un tiempo de enmascaramiento inicial (\textit{blanking}) de $\approx \SI{100}{\milli\second}$ en el firmware antes de habilitar la interrupción \texttt{EXTI}.
+  \item \textbf{Régimen estable en marcha libre ($\SI{200}{\milli\second} \le t < \SI{500}{\milli\second}$):} $V_{\text{amp}}$ se estabiliza en $\SI{1.190}{\volt}$ (por debajo de $V_{\text{inH}} = \SI{1.451}{\volt}$) y $V_o$ permanece firme en $\SI{3.282}{\volt}$.
+  \item \textbf{Detección del choque ($t \ge \SI{500}{\milli\second}$):} Al producirse el atascamiento, $V_{\text{amp}}$ asciende exponencialmente hacia $\SI{2.102}{\volt}$. En la Figura~\ref{fig.ea2:sim_zoom} se amplía la ventana de conmutación, observándose que el disparo ocurre a los $t = \SI{534.6}{\milli\second}$ ($\Delta t = \SI{34.6}{\milli\second}$ tras el impacto) cuando $V_{\text{amp}}$ alcanza $V_{\text{inH}} = \SI{1.451}{\volt}$. La salida cae de $\SI{3.282}{\volt}$ a $\SI{0.2}{\milli\volt}$ sin rebotes, desplazando el umbral de rearme a $V_{\text{inL}} = \SI{1.360}{\volt}$.
+\end{enumerate}
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/fig_ea2_sim_zoom.tex}
+  \caption{Acercamiento de la conmutación en el comparador con histéresis al ocurrir el bloqueo en $t=\SI{500}{\milli\second}$.}
+  \label{fig.ea2:sim_zoom}
+\end{figure}
+
+\section{Respuesta en Frecuencia y Rechazo de Rizado}
+
+Con el mismo modelo \texttt{ONSEMI\_MC33201} se ejecutó un barrido en alterna (\texttt{.ac dec 20 0.1 100k}) para cuantificar la atenuación de las etapas de filtrado (Figura~\ref{fig.ea2:sim_bode}).
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/fig_ea2_sim_bode.tex}
+  \caption{Diagrama de Bode de magnitud simulado para la etapa de entrada y el filtro promediador PWM.}
+  \label{fig.ea2:sim_bode}
+\end{figure}
+
+La etapa de entrada presenta una ganancia de banda pasante de $\SI{22.64}{\decibel}$ ($13.58\times$), frecuencia de corte a $-\SI{3}{\decibel}$ en $\SI{1.59}{\hertz}$ y una atenuación de $\SI{-53.95}{\decibel}$ respecto de la continua a $\SI{800}{\hertz}$ ($\SI{-31.3}{\decibel}$ absolutos), lo que explica que el rizado residual sobre $V_{\text{amp}}$ sea inferior a $\SI{2}{\milli\volt}_{\text{pp}}$. De igual modo, el filtro promediador PWM atenúa la portadora de $\SI{10}{\kilo\hertz}$ en $\SI{-76.0}{\decibel}$, logrando una variación pico a pico menor a $\SI{1}{\milli\volt}$ sobre $V_{\text{ref}}$.

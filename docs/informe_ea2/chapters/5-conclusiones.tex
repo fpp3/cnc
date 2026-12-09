@@ -1,0 +1,13 @@
+\chapter{Conclusiones}
+
+El diseño desarrollado e implementado en circuito impreso satisface de manera integral los requerimientos planteados en el anteproyecto de Electrónica Aplicada II, demostrando la factibilidad de implementar finales de carrera electrónicos sin sensores mecánicos mediante procesamiento analógico de la corriente de alimentación del motor paso a paso.
+
+\section{Verificación de Cumplimiento del Anteproyecto}
+
+\begin{itemize}
+  \item \textbf{Sensado de corriente:} Se validó experimentalmente que el atascamiento del rotor produce un aumento del $+76\%$ en la tensión media sobre el \textit{shunt} (de $\SI{88.1}{\milli\volt}$ a $\SI{155}{\milli\volt}$), proporcionando una magnitud física repetible para detectar colisiones.
+  \item \textbf{Filtrado analógico y acondicionamiento:} Las etapas \texttt{R2}-\texttt{C1} y \texttt{U1A} (\texttt{MC33202}) atenúan en más de $\SI{53}{\decibel}$ las componentes de conmutación de $\SI{800}{\hertz}$ y amplifican la envolvente continua con ganancia ajustable ($A_v \in [11, 16]$) dentro del rango unipolar de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$.
+  \item \textbf{Discriminación de umbral con histéresis y referencia dinámica:} Si bien se prescindió de la salida continua hacia el ADC prevista inicialmente, la vía de disparo rápido mediante el comparador \texttt{U1B} con histéresis ajustable ($127\text{--}\SI{157}{\milli\volt}$) y umbral dinámico por PWM filtrado (\texttt{R5}-\texttt{C5}) cumple con la función de protección determinística, entregando una transición limpia de flanco descendente en $\approx \SI{34.6}{\milli\second}$ según la simulación SPICE.
+\end{itemize}
+
+Como etapa siguiente, una vez completadas las mediciones de laboratorio detalladas en el capítulo anterior sobre la placa fabricada, se procederá a ajustar el ciclo de trabajo del PWM en el firmware de control y habilitar el enmascaramiento de arranque de $\SI{100}{\milli\second}$ para su integración definitiva en los tres ejes de la CNC.

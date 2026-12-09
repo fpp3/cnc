@@ -1,0 +1,31 @@
+\begin{tikzpicture}[
+  >=stealth, thick,
+  font=\small,
+  node distance=1.1cm and 1.4cm,
+  block/.style={draw=blue!70!black, fill=blue!10, rectangle, rounded corners=4pt, minimum height=1.15cm, minimum width=2.45cm, align=center},
+  inputnode/.style={draw=gray!70!black, fill=gray!12, rectangle, rounded corners=4pt, minimum height=1.15cm, minimum width=2.2cm, align=center},
+  outnode/.style={draw=green!60!black, fill=green!12, rectangle, rounded corners=4pt, minimum height=1.15cm, minimum width=2.55cm, align=center}
+]
+
+  % Cadena principal (arriba)
+  \node[inputnode] (shunt) {Sensado Shunt\\{\footnotesize (\texttt{J1} / \texttt{R1})}};
+  \node[block, right=of shunt] (lpf) {Filtro Pasa-Bajos\\{\footnotesize \texttt{R2}-\texttt{C1} ($f_c=\SI{1.59}{\hertz}$)}};
+  \node[block, right=of lpf] (amp) {Amplificador\\No Inversor\\{\footnotesize \texttt{U1A} ($A_v=11\text{--}16$)}};
+  \node[block, right=of amp] (comp) {Comparador\\Schmitt Trigger\\{\footnotesize \texttt{U1B} (\texttt{R6}+\texttt{RV2})}};
+  \node[outnode, right=of comp] (out) {Salida Digital\\{\footnotesize \texttt{Vo} $\rightarrow$ \texttt{EXTI} MCU}};
+
+  % Rama PWM de referencia (abajo)
+  \node[inputnode, below=1.15cm of lpf] (pwm) {PWM Dinámico\\{\footnotesize \texttt{J2} ($\SI{3.3}{\volt}$, $\SI{10}{\kilo\hertz}$)}};
+  \node[block, below=1.15cm of amp] (pwmf) {Filtro Promediador\\{\footnotesize \texttt{R5}-\texttt{C5} ($f_c=\SI{1.59}{\hertz}$)}};
+
+  % Conexiones horizontales
+  \draw[->] (shunt) -- node[above, font=\footnotesize] {$V_{\text{in}}$} (lpf);
+  \draw[->] (lpf) -- node[above, font=\footnotesize] {$V_{\text{filt}}$} (amp);
+  \draw[->] (amp) -- node[above, font=\footnotesize] {$V_{\text{amp}}$} node[below, font=\scriptsize] {(\texttt{J5})} (comp);
+  \draw[->] (comp) -- node[above, font=\footnotesize] {$V_o$} node[below, font=\scriptsize] {(\texttt{J4}/\texttt{J7})} (out);
+
+  % Conexión PWM -> filtro -> comparador (+)
+  \draw[->] (pwm) -- (pwmf);
+  \draw[->] (pwmf) -| node[pos=0.25, above, font=\footnotesize] {$V_{\text{ref}}$ ($+$)} (comp.south);
+
+\end{tikzpicture}

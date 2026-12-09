@@ -1,0 +1,77 @@
+\chapter{Diseño del Sistema Analógico}
+
+\section{Caracterización Experimental de la Señal de Entrada}
+
+Previo al diseño de la placa acondicionadora, se registró la caída de tensión sobre una resistencia \textit{shunt} en el retorno del accionamiento del motor paso a paso utilizando un osciloscopio digital Tektronix TDS 220 (Figura~\ref{fig.ea2:osc_entrada}).
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motorlibre_valorCC.jpeg}
+    \caption{Motor en marcha libre ($V_{\text{medio}} = \SI{88.1}{\milli\volt}$, $f = \SI{800.0}{\hertz}$).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motortrabado_valorCC.jpeg}
+    \caption{Motor trabado / atascado ($V_{\text{medio}} = \SI{155}{\milli\volt}$).}
+  \end{subfigure}
+  \caption{Medición experimental en osciloscopio sobre la resistencia \textit{shunt} del motor paso a paso.}
+  \label{fig.ea2:osc_entrada}
+\end{figure}
+
+En las capturas se observa una onda diente de sierra periódica producto de la conmutación inductiva de los devanados a la frecuencia de pasos ($\SI{800}{\hertz}$, período $T = \SI{1.25}{\milli\second}$). Al bloquear el rotor contra un tope mecánico, la fuerza contraelectromotriz (BEMF) se anula y se produce un incremento marcado tanto en la amplitud pico a pico (de $\SI{142}{\milli\volt}$ entre cursores a $\approx \SI{250}{\milli\volt}$) como en el valor medio de continua: de $V_{\text{medio}} = \SI{88.1}{\milli\volt}$ en giro libre a $V_{\text{medio}} = \SI{155}{\milli\volt}$ en atascamiento ($+76\%$). Este salto en el valor medio constituye la magnitud física empleada para detectar la colisión.
+
+\section{Arquitectura en Bloques}
+
+En la Figura~\ref{fig.ea2:bloques} se presenta el diagrama en bloques de la solución implementada, en el cual se suprime la derivación directa hacia el ADC respecto del anteproyecto y se concentra la detección en el comparador Schmitt Trigger alimentado con umbral dinámico por PWM.
+
+\begin{figure}[!ht]
+  \centering
+  \resizebox{0.98\linewidth}{!}{\input{figures/fig_ea2_bloques.tex}}
+  \caption{Diagrama en bloques del acondicionador de señal y comparador con referencia PWM.}
+  \label{fig.ea2:bloques}
+\end{figure}
+
+El circuito opera íntegramente con alimentación unipolar de $+\SI{3.3}{\volt}$ (\texttt{J3}) empleando el amplificador operacional doble \texttt{MC33202} (\texttt{U1}, encapsulado DIP-8), seleccionado por su capacidad \textit{rail-to-rail} tanto en entrada como en salida a baja tensión \cite{mc33202_ds}.
+
+\section{Cálculo de Etapas del Circuito}
+
+\subsection{Etapa 1: Sensado y Filtro Pasa-Bajos de Entrada}
+La señal proveniente del \textit{shunt} ingresa por la bornera \texttt{J1} (con posibilidad de montar la resistencia de carga/sensado \texttt{R1} en placa y monitorear el nodo mediante el puerto de prueba \texttt{J6}). Para suprimir el diente de sierra de conmutación de $\SI{800}{\hertz}$ y conservar únicamente el valor medio de continua (envolvente de corriente), se dispuso un filtro RC pasivo de primer orden con \texttt{R2} $= \SI{10}{\kilo\ohm}$ y \texttt{C1} $= \SI{10}{\micro\farad}$:
+\begin{equation}
+  f_{c1} = \frac{1}{2\pi \cdot R_2 \cdot C_1} = \frac{1}{2\pi \cdot \SI{10}{\kilo\ohm} \cdot \SI{10}{\micro\farad}} \approx \SI{1.59}{\hertz}, \qquad \tau_1 = R_2 C_1 = \SI{100}{\milli\second}
+\end{equation}
+A la frecuencia de conmutación de $\SI{800}{\hertz}$, este filtro aporta una atenuación de aproximadamente $\SI{-54}{\decibel}$ ($-20\log_{10}\sqrt{1+(800/1.59)^2}$), reduciendo el rizado a valores despreciables.
+
+\subsection{Etapa 2: Amplificador No Inversor con Ajuste de Ganancia}
+El primer operacional (\texttt{U1A}) se configura como amplificador no inversor con acoplamiento en continua, de modo de escalar las decenas de milivoltios del \textit{shunt} al rango dinámico útil de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$. Con \texttt{R3} $= \SI{10}{\kilo\ohm}$, \texttt{R4} $= \SI{100}{\kilo\ohm}$ y el potenciómetro multivuelta \texttt{RV1} $= \SI{50}{\kilo\ohm}$ en serie, la ganancia de tensión es:
+\begin{equation}
+  A_v = 1 + \frac{R_4 + RV_1}{R_3} = 1 + \frac{\SI{100}{\kilo\ohm} + RV_1}{\SI{10}{\kilo\ohm}} \in [11,\; 16]
+\end{equation}
+Para una ganancia intermedia $A_v = 13.58$ ($RV_1 \approx \SI{25.8}{\kilo\ohm}$), la salida disponible en el punto de prueba \texttt{J5} (\texttt{Amp\_out}) resulta en $\approx \SI{1.19}{\volt}$ para marcha libre ($\SI{88}{\milli\volt}$) y $\approx \SI{2.10}{\volt}$ ante atascamiento ($\SI{155}{\milli\volt}$), con amplio margen sin saturación contra los rieles.
+
+\subsection{Etapa 3: Generación Dinámica de Referencia por PWM}
+A través de la bornera \texttt{J2} ingresa una señal PWM de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$ proveniente del microcontrolador (recomendada a $f_{\text{PWM}} \ge \SI{10}{\kilo\hertz}$). El filtro promediador formado por \texttt{R5} $= \SI{10}{\kilo\ohm}$ y \texttt{C5} $= \SI{10}{\micro\farad}$ ($f_{c2} \approx \SI{1.59}{\hertz}$) extrae el valor medio proporcional al ciclo de trabajo $D$:
+\begin{equation}
+  V_{\text{ref}} = D \cdot \SI{3.3}{\volt}
+\end{equation}
+Esto permite que el firmware modifique el umbral de corte en tiempo real (por ejemplo, elevándolo durante rampas de aceleración y reduciéndolo en marcha constante de \textit{homing}).
+
+\subsection{Etapa 4: Comparador con Histéresis (Schmitt Trigger Inversor)}
+El segundo operacional (\texttt{U1B}) compara la señal amplificada $V_{\text{amp}}$ (pin inversor~6) contra $V_{\text{ref}}$ (pin no inversor~5). Mediante la realimentación positiva con \texttt{R6} $= \SI{200}{\kilo\ohm}$ en serie con el potenciómetro \texttt{RV2} $= \SI{50}{\kilo\ohm}$, el ancho de la ventana de histéresis $H$ resulta ajustable según:
+\begin{equation}
+  H = V_{\text{inH}} - V_{\text{inL}} = \frac{R_5}{R_5 + R_6 + RV_2}(V_{OH} - V_{OL}) \in [\SI{127}{\milli\volt},\; \SI{157}{\milli\volt}]
+\end{equation}
+donde los umbrales de conmutación quedan determinados por:
+\begin{equation}
+  V_{\text{inH}} = V_{\text{ref}} + \frac{R_5}{R_5 + R_6 + RV_2}(V_{OH} - V_{\text{ref}}), \qquad
+  V_{\text{inL}} = V_{\text{ref}} - \frac{R_5}{R_5 + R_6 + RV_2}(V_{\text{ref}} - V_{OL})
+\end{equation}
+En funcionamiento normal ($V_{\text{amp}} < V_{\text{inH}}$), la salida $V_o$ (\texttt{J7} / \texttt{J4}) permanece en nivel alto ($+\SI{3.3}{\volt}$). Cuando ocurre el atascamiento y $V_{\text{amp}}$ supera $V_{\text{inH}}$, la salida conmuta a $\SI{0}{\volt}$ generando un flanco descendente limpio hacia la interrupción externa \texttt{EXTI} del microcontrolador (lógica \textit{fail-safe} activa en bajo).
+
+\section{Circuito de Calibración y Diseño del PCB}
+Para facilitar los ensayos de banco sin conectar el motor, el esquemático incluye el divisor \texttt{RV3} conectado entre $+\SI{3.3}{\volt}$ y masa junto a los \textit{jumpers} selectores \texttt{JP1} y \texttt{JP3}: cerrando \texttt{JP3} (con \texttt{JP1} abierto) se inyecta una tensión continua ajustable directamente en la entrada de \texttt{U1A}. Además, se dispusieron tres tiras de pines de prueba (\texttt{J6}, \texttt{J5} y \texttt{J4}) para medir con osciloscopio o multímetro la entrada, la salida del amplificador y la salida del comparador.
+
+El circuito impreso (\texttt{fin\_carrera\_pcb.pdf}) se diseñó en una sola capa de cobre (\texttt{B.Cu}) con dimensiones de $\SI{54.25}{\milli\metre} \times \SI{37.47}{\milli\metre}$ y componentes 100\% \textit{through-hole} (THT), optimizado para ser fabricado mediante fresado por aislamiento en la propia CNC.

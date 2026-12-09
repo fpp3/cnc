@@ -1,0 +1,122 @@
+\chapter{Implementación en Laboratorio y Protocolo de Medición}
+
+\section{Montaje del Circuito Impreso}
+
+La placa acondicionadora fue diseñada en formato monocara con componentes \textit{through-hole} (THT), incluyendo zócalo DIP-8 para el integrado \texttt{MC33202}, trimpots multivuelta (\texttt{RV1}, \texttt{RV2} y \texttt{RV3}), borneras de alimentación, entrada, PWM y salida (\texttt{J1}--\texttt{J3}, \texttt{J7}) y tiras de pines dedicadas como puntos de prueba (\texttt{J4}, \texttt{J5}, \texttt{J6}).
+
+\begin{figure}[!ht]
+  \centering
+  \fbox{\parbox{0.82\linewidth}{
+    \centering\vspace{1.8cm}
+    \textit{[Espacio reservado para fotografía de la placa fabricada y ensamblada en laboratorio]}
+    \vspace{1.8cm}
+  }}
+  \caption{Placa implementada del acondicionador de señal (pendiente de registro fotográfico).}
+  \label{fig.ea2:foto_pcb}
+\end{figure}
+
+\section{Mediciones Recomendadas y Registro Experimental}
+
+Para verificar cuantitativamente cada etapa antes de conectar el módulo al eje de la CNC, se propone la siguiente secuencia de cuatro ensayos en banco de laboratorio.
+
+\subsection{Ensayo 1: Verificación de Ganancia Estática (\texttt{RV3} + \texttt{JP3})}
+\begin{enumerate}
+  \item Alimentar \texttt{J3} con $+\SI{3.3}{\volt}$ verificando ausencia de consumo anómalo.
+  \item Abrir \texttt{JP1} y cerrar \texttt{JP3} para inyectar tensión de prueba con el potenciómetro \texttt{RV3}.
+  \item Ajustar \texttt{RV3} en valores conocidos entre $\SI{50}{\milli\volt}$ y $\SI{200}{\milli\volt}$ medidos en \texttt{J6}, y registrar la salida amplificada $V_{\text{amp}}$ en \texttt{J5} para distintos ajustes de \texttt{RV1} (Tabla~\ref{tab.ea2:med_ganancia}).
+\end{enumerate}
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \begin{tabular}{cccc}
+    \toprule
+    \textbf{$V_{\text{in}}$ en \texttt{J6} [\si{\milli\volt}]} & \textbf{$V_{\text{amp}}$ en \texttt{J5} [\si{\volt}]} & \textbf{Ganancia medida ($V_{\text{amp}}/V_{\text{in}}$)} & \textbf{Error vs. teórico [\%]} \\
+    \midrule
+    \SI{50}{}  & \dots & \dots & \dots \\
+    \SI{90}{}  & \dots & \dots & \dots \\
+    \SI{150}{} & \dots & \dots & \dots \\
+    \SI{200}{} & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabular}
+  \caption{Planilla de registro para la linealidad y ganancia de la etapa amplificadora \texttt{U1A}.}
+  \label{tab.ea2:med_ganancia}
+\end{table}
+
+\subsection{Ensayo 2: Caracterización del Filtro Promediador PWM}
+\begin{enumerate}
+  \item Aplicar en \texttt{J2} una señal PWM de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$ y frecuencia $f_{\text{PWM}} = \SI{10}{\kilo\hertz}$ (desde el microcontrolador o generador de funciones).
+  \item Medir con multímetro el valor medio sobre \texttt{C5} (pin~5 de \texttt{U1B}) y con osciloscopio en acoplamiento AC el rizado pico a pico residual $\Delta V_{\text{rizado}}$ para ciclos de trabajo entre $20\%$ y $80\%$ (Tabla~\ref{tab.ea2:med_pwm}).
+\end{enumerate}
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \begin{tabular}{cccc}
+    \toprule
+    \textbf{Ciclo de trabajo $D$ [\%]} & \textbf{$V_{\text{ref}}$ teórico [\si{\volt}]} & \textbf{$V_{\text{ref}}$ medido [\si{\volt}]} & \textbf{Rizado AC $\Delta V_{\text{pp}}$ [\si{\milli\volt}]} \\
+    \midrule
+    20\% & \SI{0.66}{} & \dots & \dots \\
+    42\% & \SI{1.39}{} & \dots & \dots \\
+    60\% & \SI{1.98}{} & \dots & \dots \\
+    80\% & \SI{2.64}{} & \dots & \dots \\
+    \bottomrule
+  \end{tabular}
+  \caption{Planilla de registro para el filtro promediador PWM (\texttt{R5}-\texttt{C5}).}
+  \label{tab.ea2:med_pwm}
+\end{table}
+
+\subsection{Ensayo 3: Medición de Umbrales e Histéresis del Comparador}
+\begin{enumerate}
+  \item Fijar el PWM en $D = 42\%$ ($V_{\text{ref}} \approx \SI{1.39}{\volt}$).
+  \item Aumentar lentamente $V_{\text{in}}$ con \texttt{RV3} hasta observar la transición descendente de $V_o$ (\SI{3.3}{\volt} $\rightarrow$ \SI{0}{\volt}) en \texttt{J4} y anotar el valor de $V_{\text{amp}}$ en \texttt{J5} como $V_{\text{inH}}$.
+  \item Reducir luego $V_{\text{in}}$ hasta que $V_o$ retorne a $\SI{3.3}{\volt}$ y registrar $V_{\text{inL}}$, calculando $H = V_{\text{inH}} - V_{\text{inL}}$ (Tabla~\ref{tab.ea2:med_hyst}).
+\end{enumerate}
+
+\begin{table}[!ht]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{ccccc}
+    \toprule
+    \textbf{Ajuste \texttt{RV2}} & \textbf{$V_{\text{inH}}$ med. [\si{\volt}]} & \textbf{$V_{\text{inL}}$ med. [\si{\volt}]} & \textbf{$H$ med. [\si{\milli\volt}]} & \textbf{$H$ teór. [\si{\milli\volt}]} \\
+    \midrule
+    Mínimo ($\SI{0}{\kilo\ohm}$)    & \dots & \dots & \dots & \SI{157}{} \\
+    Medio ($\sim\SI{20}{\kilo\ohm}$)& \dots & \dots & \dots & \SI{143}{} \\
+    Máximo ($\SI{50}{\kilo\ohm}$)   & \dots & \dots & \dots & \SI{127}{} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Planilla de registro para los umbrales de conmutación e histéresis de \texttt{U1B}.}
+  \label{tab.ea2:med_hyst}
+\end{table}
+
+\subsection{Ensayo 4: Validación Dinámica con Motor Real (Libre vs. Trabado)}
+\begin{enumerate}
+  \item Abrir \texttt{JP3} y cerrar \texttt{JP1} para conectar la entrada de \texttt{J1} a la resistencia \textit{shunt} del driver del motor paso a paso.
+  \item Capturar simultáneamente en los dos canales del osciloscopio la señal amplificada $V_{\text{amp}}$ (\texttt{J5}, CH1) y la salida digital $V_o$ (\texttt{J4}, CH2) mientras se hace colisionar el eje contra un tope físico, midiendo el tiempo de retardo $\Delta t$ entre el impacto y el flanco descendente.
+\end{enumerate}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \fbox{\parbox{0.92\linewidth}{
+      \centering\vspace{1.6cm}
+      \textit{[Captura osciloscopio: $V_{\text{amp}}$ vs. $V_{\text{ref}}$ y $V_o$ en marcha libre y trabado]}
+      \vspace{1.6cm}
+    }}
+    \caption{Respuesta temporal en osciloscopio.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \fbox{\parbox{0.92\linewidth}{
+      \centering\vspace{1.6cm}
+      \textit{[Captura osciloscopio: detalle del flanco de disparo y tiempo de respuesta $\Delta t$]}
+      \vspace{1.6cm}
+    }}
+    \caption{Detalle del disparo ante colisión.}
+  \end{subfigure}
+  \caption{Espacio reservado para las capturas de osciloscopio del ensayo dinámico completo.}
+  \label{fig.ea2:med_dinamica}
+\end{figure}

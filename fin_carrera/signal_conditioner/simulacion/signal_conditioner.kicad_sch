@@ -1549,7 +1549,7 @@
 	)
 	(text ".tran 10u 1"
 		(exclude_from_sim no)
-		(at 30 35 0)
+		(at 55.372 129.54 0)
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -1559,44 +1559,44 @@
 		(uuid "a0000000-0000-0000-0000-000000000002")
 	)
 	(junction
-		(at 101.6 85.09)
+		(at 124.46 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1d1d96da-5896-4a24-8db7-6cb65ae0e080")
 	)
 	(junction
-		(at 190.5 85.09)
+		(at 213.36 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "32f3bfa0-c5e5-47d7-a47e-84e2b8d13a78")
 	)
 	(junction
-		(at 116.84 104.14)
+		(at 139.7 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9c0ffa62-f1c3-42ca-b402-331fc9d09cc2")
 	)
 	(junction
-		(at 162.56 82.55)
+		(at 185.42 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e696754f-b873-453b-af67-9b8fe5ebbe2f")
 	)
 	(junction
-		(at 166.37 82.55)
+		(at 189.23 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ee0ea4e5-3e22-430f-b148-43fbcbb4edb5")
 	)
 	(junction
-		(at 138.43 87.63)
+		(at 161.29 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f227e77e-dc23-4694-8c65-7854bf4da7b3")
 	)
 	(wire
 		(pts
-			(xy 185.42 85.09) (xy 190.5 85.09)
+			(xy 208.28 86.36) (xy 213.36 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1606,7 +1606,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 99.06) (xy 146.05 101.6)
+			(xy 168.91 114.3) (xy 168.91 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1616,7 +1616,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 85.09) (xy 190.5 64.77)
+			(xy 213.36 86.36) (xy 213.36 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1626,7 +1626,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 116.84) (xy 83.82 121.92)
+			(xy 106.68 118.11) (xy 106.68 123.19)
 		)
 		(stroke
 			(width 0)
@@ -1636,7 +1636,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 132.08) (xy 83.82 138.43)
+			(xy 106.68 133.35) (xy 106.68 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1646,7 +1646,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 64.77) (xy 166.37 82.55)
+			(xy 189.23 66.04) (xy 189.23 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1656,7 +1656,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 87.63) (xy 138.43 87.63)
+			(xy 158.75 88.9) (xy 161.29 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1666,7 +1666,7 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 95.25) (xy 125.73 97.79)
+			(xy 148.59 96.52) (xy 148.59 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1676,7 +1676,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 104.14) (xy 116.84 104.14)
+			(xy 147.32 105.41) (xy 139.7 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1686,7 +1686,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 90.17) (xy 116.84 90.17)
+			(xy 143.51 91.44) (xy 139.7 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1696,7 +1696,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 95.25) (xy 101.6 121.92)
+			(xy 124.46 96.52) (xy 124.46 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1706,7 +1706,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 92.71) (xy 175.26 95.25)
+			(xy 198.12 93.98) (xy 198.12 96.52)
 		)
 		(stroke
 			(width 0)
@@ -1716,7 +1716,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 85.09) (xy 120.65 85.09)
+			(xy 124.46 86.36) (xy 143.51 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1726,7 +1726,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 72.39) (xy 175.26 77.47)
+			(xy 198.12 73.66) (xy 198.12 78.74)
 		)
 		(stroke
 			(width 0)
@@ -1736,7 +1736,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 85.09) (xy 90.17 85.09)
+			(xy 106.68 86.36) (xy 113.03 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1746,7 +1746,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 101.6) (xy 83.82 106.68)
+			(xy 106.68 102.87) (xy 106.68 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1756,7 +1756,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 123.19) (xy 39.37 127)
+			(xy 58.42 88.9) (xy 58.42 92.71)
 		)
 		(stroke
 			(width 0)
@@ -1766,7 +1766,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 82.55) (xy 166.37 82.55)
+			(xy 185.42 83.82) (xy 189.23 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1776,7 +1776,7 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 77.47) (xy 125.73 80.01)
+			(xy 148.59 78.74) (xy 148.59 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1786,7 +1786,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 104.14) (xy 116.84 106.68)
+			(xy 139.7 105.41) (xy 139.7 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1796,7 +1796,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 64.77) (xy 175.26 64.77)
+			(xy 189.23 66.04) (xy 198.12 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1806,7 +1806,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 82.55) (xy 162.56 82.55)
+			(xy 184.15 83.82) (xy 185.42 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1816,7 +1816,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 82.55) (xy 170.18 82.55)
+			(xy 189.23 83.82) (xy 193.04 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1826,7 +1826,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 82.55) (xy 153.67 82.55)
+			(xy 168.91 83.82) (xy 176.53 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1836,7 +1836,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 64.77) (xy 190.5 64.77)
+			(xy 205.74 66.04) (xy 213.36 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1846,7 +1846,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 104.14) (xy 138.43 104.14)
+			(xy 154.94 105.41) (xy 161.29 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1856,7 +1856,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 91.44) (xy 83.82 85.09)
+			(xy 106.68 92.71) (xy 106.68 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1866,7 +1866,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 137.16) (xy 39.37 142.24)
+			(xy 58.42 102.87) (xy 58.42 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1876,7 +1876,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 114.3) (xy 116.84 133.35)
+			(xy 139.7 115.57) (xy 139.7 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1886,7 +1886,7 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 85.09) (xy 101.6 85.09)
+			(xy 120.65 86.36) (xy 124.46 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1896,7 +1896,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 90.17) (xy 116.84 104.14)
+			(xy 139.7 91.44) (xy 139.7 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1906,7 +1906,7 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 87.63) (xy 138.43 104.14)
+			(xy 161.29 88.9) (xy 161.29 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1916,7 +1916,7 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 87.63) (xy 170.18 87.63)
+			(xy 161.29 88.9) (xy 193.04 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1926,7 +1926,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 82.55) (xy 162.56 90.17)
+			(xy 185.42 83.82) (xy 185.42 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1936,7 +1936,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 88.9) (xy 146.05 82.55)
+			(xy 168.91 104.14) (xy 168.91 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1946,7 +1946,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 85.09) (xy 101.6 87.63)
+			(xy 124.46 86.36) (xy 124.46 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1956,7 +1956,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 97.79) (xy 162.56 101.6)
+			(xy 185.42 99.06) (xy 185.42 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1966,7 +1966,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 85.09) (xy 196.85 85.09)
+			(xy 213.36 86.36) (xy 219.71 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1974,9 +1974,19 @@
 		)
 		(uuid "f66b0431-6965-48c1-b988-d772110cb5b0")
 	)
+	(label "V_{out}"
+		(at 219.71 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e21e837e-a1e8-4ddd-85ff-53317b4a3f9c")
+	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 39.37 123.19 0)
+		(at 58.42 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1986,7 +1996,7 @@
 		(dnp no)
 		(uuid "065be7d1-59e3-48e7-89f1-23ad475a47db")
 		(property "Reference" "#PWR020"
-			(at 39.37 119.19 0)
+			(at 58.42 84.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1997,7 +2007,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 39.37 119.19 0)
+			(at 58.42 84.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2007,7 +2017,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 123.19 0)
+			(at 58.42 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2017,7 +2027,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 123.19 0)
+			(at 58.42 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2027,7 +2037,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 39.37 123.19 0)
+			(at 58.42 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2050,7 +2060,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 125.73 97.79 0)
+		(at 148.59 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2061,7 +2071,7 @@
 		(fields_autoplaced yes)
 		(uuid "1612d2d7-3101-4de2-ac30-fc438b8a9c80")
 		(property "Reference" "#GND06"
-			(at 125.73 102.87 0)
+			(at 148.59 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2072,7 +2082,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 125.73 95.25 0)
+			(at 148.59 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2082,7 +2092,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 97.79 0)
+			(at 148.59 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2093,7 +2103,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 125.73 107.95 0)
+			(at 148.59 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2104,7 +2114,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 125.73 105.41 0)
+			(at 148.59 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2129,7 +2139,7 @@
 	(symbol
 		(lib_name "R_1")
 		(lib_id "Device:R")
-		(at 179.07 64.77 90)
+		(at 201.93 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2140,7 +2150,7 @@
 		(fields_autoplaced yes)
 		(uuid "1f7ee87b-bfe3-4265-991f-7118d0bd5327")
 		(property "Reference" "R11"
-			(at 179.07 58.42 90)
+			(at 201.93 59.69 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2151,7 +2161,7 @@
 			)
 		)
 		(property "Value" "220k"
-			(at 179.07 60.96 90)
+			(at 201.93 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2161,7 +2171,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 179.07 66.548 90)
+			(at 201.93 67.818 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2172,7 +2182,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 179.07 64.77 0)
+			(at 201.93 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2183,7 +2193,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 179.07 64.77 0)
+			(at 201.93 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2210,7 +2220,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 39.37 142.24 0)
+		(at 58.42 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2221,7 +2231,7 @@
 		(fields_autoplaced yes)
 		(uuid "2552eb27-8e77-4597-b71f-c0f0dba0175e")
 		(property "Reference" "#GND08"
-			(at 39.37 147.32 0)
+			(at 58.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2232,7 +2242,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 39.37 139.7 0)
+			(at 58.42 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2242,7 +2252,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 142.24 0)
+			(at 58.42 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2253,7 +2263,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 39.37 152.4 0)
+			(at 58.42 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2264,7 +2274,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 39.37 149.86 0)
+			(at 58.42 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2288,7 +2298,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VDC")
-		(at 39.37 132.08 0)
+		(at 58.42 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2299,7 +2309,7 @@
 		(fields_autoplaced yes)
 		(uuid "27d82451-2045-4c57-921e-ba3a8f1c4e41")
 		(property "Reference" "V2"
-			(at 43.18 130.6801 0)
+			(at 62.23 96.3901 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2310,7 +2320,7 @@
 			)
 		)
 		(property "Value" "3.3"
-			(at 43.18 133.2201 0)
+			(at 62.23 98.9301 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2321,7 +2331,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2332,7 +2342,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2343,7 +2353,7 @@
 			)
 		)
 		(property "Description" "Voltage source, DC"
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,7 +2364,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2365,7 +2375,7 @@
 			)
 		)
 		(property "Sim.Type" "DC"
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2376,7 +2386,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 39.37 132.08 0)
+			(at 58.42 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2404,7 +2414,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
-		(at 83.82 127 0)
+		(at 106.68 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2415,7 +2425,7 @@
 		(fields_autoplaced yes)
 		(uuid "5a5bd492-8bfc-495f-85f4-5b302c06f3ce")
 		(property "Reference" "V12"
-			(at 87.63 125.6001 0)
+			(at 110.49 126.8701 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2426,7 +2436,7 @@
 			)
 		)
 		(property "Value" "VPULSE"
-			(at 87.63 128.1401 0)
+			(at 110.49 129.4101 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2437,7 +2447,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2448,7 +2458,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2459,7 +2469,7 @@
 			)
 		)
 		(property "Description" "Voltage source, DC"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2470,7 +2480,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2481,7 +2491,7 @@
 			)
 		)
 		(property "Sim.Params" "y1=17m y2=30m td=500m tr=1u tf=1u tw=10 per=20"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2492,7 +2502,7 @@
 			)
 		)
 		(property "Sim.Type" "PULSE"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2503,7 +2513,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 83.82 127 0)
+			(at 106.68 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2531,7 +2541,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 162.56 93.98 0)
+		(at 185.42 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2542,7 +2552,7 @@
 		(fields_autoplaced yes)
 		(uuid "5ba48f77-7a1f-4347-825a-908dd05b82b1")
 		(property "Reference" "C6"
-			(at 166.37 92.7099 0)
+			(at 189.23 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2553,7 +2563,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 166.37 95.2499 0)
+			(at 189.23 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2564,7 +2574,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 163.5252 97.79 0)
+			(at 186.3852 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2575,7 +2585,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 93.98 0)
+			(at 185.42 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2586,7 +2596,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 162.56 93.98 0)
+			(at 185.42 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2614,7 +2624,7 @@
 	(symbol
 		(lib_name "OPAMP_1")
 		(lib_id "Simulation_SPICE:OPAMP")
-		(at 128.27 87.63 0)
+		(at 151.13 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2625,7 +2635,7 @@
 		(fields_autoplaced yes)
 		(uuid "6481fbf1-9bd7-4c35-8152-90604d2c5876")
 		(property "Reference" "U5"
-			(at 135.89 82.4798 0)
+			(at 158.75 83.7498 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2635,7 +2645,7 @@
 			)
 		)
 		(property "Value" "MC33202"
-			(at 135.89 84.3849 0)
+			(at 158.75 85.6549 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2645,7 +2655,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:CERDIP-8_W7.62mm_SideBrazed_LongPads_Socket"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2656,7 +2666,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2667,7 +2677,7 @@
 			)
 		)
 		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz (1 unidad del MC33202, modelo AEi ONSEMI_MC33201)"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2678,7 +2688,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2689,7 +2699,7 @@
 			)
 		)
 		(property "Sim.Device" "SUBCKT"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2701,7 +2711,7 @@
 			)
 		)
 		(property "Sim.Library" "MC33201.lib"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2712,7 +2722,7 @@
 			)
 		)
 		(property "Sim.Name" "ONSEMI_MC33201"
-			(at 128.27 87.63 0)
+			(at 151.13 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2748,7 +2758,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 175.26 72.39 0)
+		(at 198.12 73.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2758,7 +2768,7 @@
 		(dnp no)
 		(uuid "676cef59-56bc-4543-b582-c178202bf9c5")
 		(property "Reference" "#PWR021"
-			(at 175.26 68.39 0)
+			(at 198.12 69.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2769,7 +2779,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 175.26 68.39 0)
+			(at 198.12 69.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2779,7 +2789,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 72.39 0)
+			(at 198.12 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2789,7 +2799,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 72.39 0)
+			(at 198.12 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2799,7 +2809,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175.26 72.39 0)
+			(at 198.12 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2822,7 +2832,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 125.73 77.47 0)
+		(at 148.59 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2832,7 +2842,7 @@
 		(dnp no)
 		(uuid "6d6dea4d-c6ee-43ed-ace7-bd62a07e4611")
 		(property "Reference" "#PWR019"
-			(at 125.73 73.47 0)
+			(at 148.59 74.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2843,7 +2853,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 125.73 73.47 0)
+			(at 148.59 74.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2853,7 +2863,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 77.47 0)
+			(at 148.59 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2863,7 +2873,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 77.47 0)
+			(at 148.59 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2873,7 +2883,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 125.73 77.47 0)
+			(at 148.59 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2896,7 +2906,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
-		(at 83.82 96.52 0)
+		(at 106.68 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2907,7 +2917,7 @@
 		(fields_autoplaced yes)
 		(uuid "700546a3-6731-4712-b187-0ba1a02bd175")
 		(property "Reference" "V7"
-			(at 87.63 93.8501 0)
+			(at 110.49 95.1201 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2918,7 +2928,7 @@
 			)
 		)
 		(property "Value" "VPULSE"
-			(at 87.63 96.3901 0)
+			(at 110.49 97.6601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2929,7 +2939,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2940,7 +2950,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2951,7 +2961,7 @@
 			)
 		)
 		(property "Description" "Voltage source, sinusoidal"
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2962,7 +2972,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2973,7 +2983,7 @@
 			)
 		)
 		(property "Sim.Params" "y1=0 y2=142m td=0 tr=1.247m tf=2u tw=1u per=1.25m"
-			(at 87.63 98.9301 0)
+			(at 110.49 100.2001 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2984,7 +2994,7 @@
 			)
 		)
 		(property "Sim.Type" "PULSE"
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2995,7 +3005,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 83.82 96.52 0)
+			(at 106.68 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3023,7 +3033,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 175.26 95.25 0)
+		(at 198.12 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3034,7 +3044,7 @@
 		(fields_autoplaced yes)
 		(uuid "74f339ea-70d4-4e49-a2a8-3eeacc2a79dd")
 		(property "Reference" "#GND014"
-			(at 175.26 100.33 0)
+			(at 198.12 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3045,7 +3055,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 175.26 92.71 0)
+			(at 198.12 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3055,7 +3065,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 95.25 0)
+			(at 198.12 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3066,7 +3076,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 175.26 105.41 0)
+			(at 198.12 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3077,7 +3087,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 175.26 102.87 0)
+			(at 198.12 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3101,7 +3111,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 116.84 133.35 0)
+		(at 139.7 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3112,7 +3122,7 @@
 		(fields_autoplaced yes)
 		(uuid "900e3517-c479-402f-8ef0-45fb4aeaa325")
 		(property "Reference" "#GND013"
-			(at 116.84 138.43 0)
+			(at 139.7 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3123,7 +3133,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 116.84 130.81 0)
+			(at 139.7 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3133,7 +3143,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 116.84 133.35 0)
+			(at 139.7 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3144,7 +3154,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 116.84 143.51 0)
+			(at 139.7 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3155,7 +3165,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 116.84 140.97 0)
+			(at 139.7 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3179,7 +3189,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
-		(at 146.05 93.98 0)
+		(at 168.91 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3190,7 +3200,7 @@
 		(fields_autoplaced yes)
 		(uuid "921321b0-044a-4f2f-a38d-f66b91ddbf05")
 		(property "Reference" "V3"
-			(at 149.86 91.3101 0)
+			(at 172.72 106.5501 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3201,7 +3211,7 @@
 			)
 		)
 		(property "Value" "VPULSE"
-			(at 149.86 93.8501 0)
+			(at 172.72 109.0901 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3212,7 +3222,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3223,7 +3233,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3234,7 +3244,7 @@
 			)
 		)
 		(property "Description" "Voltage source, pulse"
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3245,7 +3255,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3256,7 +3266,7 @@
 			)
 		)
 		(property "Sim.Type" "PULSE"
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3267,7 +3277,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 146.05 93.98 0)
+			(at 168.91 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3279,7 +3289,7 @@
 			)
 		)
 		(property "Sim.Params" "y1=0 y2=3.3 td=0n tr=10n tf=10n tw=42u per=100u"
-			(at 149.86 96.3901 0)
+			(at 172.72 111.6301 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3306,7 +3316,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 162.56 101.6 0)
+		(at 185.42 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3317,7 +3327,7 @@
 		(fields_autoplaced yes)
 		(uuid "9bb4c34e-b1a0-4e0c-b98a-1622bac9fa83")
 		(property "Reference" "#GND020"
-			(at 162.56 106.68 0)
+			(at 185.42 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3328,7 +3338,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 162.56 99.06 0)
+			(at 185.42 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3338,7 +3348,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 162.56 101.6 0)
+			(at 185.42 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3349,7 +3359,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 162.56 111.76 0)
+			(at 185.42 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3360,7 +3370,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 162.56 109.22 0)
+			(at 185.42 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3384,7 +3394,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 146.05 101.6 0)
+		(at 168.91 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3395,7 +3405,7 @@
 		(fields_autoplaced yes)
 		(uuid "adeb3f49-0478-4b1b-a279-c89aadca9846")
 		(property "Reference" "#GND019"
-			(at 146.05 106.68 0)
+			(at 168.91 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3406,7 +3416,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 146.05 99.06 0)
+			(at 168.91 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3416,7 +3426,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 146.05 101.6 0)
+			(at 168.91 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3427,7 +3437,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 146.05 111.76 0)
+			(at 168.91 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3438,7 +3448,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 146.05 109.22 0)
+			(at 168.91 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3463,7 +3473,7 @@
 	(symbol
 		(lib_name "R_1")
 		(lib_id "Device:R")
-		(at 128.27 104.14 90)
+		(at 151.13 105.41 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3473,7 +3483,7 @@
 		(dnp no)
 		(uuid "b42b2097-430a-4997-a54f-a9d78b2d90c9")
 		(property "Reference" "R9"
-			(at 128.27 107.188 90)
+			(at 151.13 108.458 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3483,7 +3493,7 @@
 			)
 		)
 		(property "Value" "125.8k"
-			(at 128.27 109.728 90)
+			(at 151.13 110.998 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3493,7 +3503,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 105.918 90)
+			(at 151.13 107.188 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3504,7 +3514,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 104.14 0)
+			(at 151.13 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3515,7 +3525,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 128.27 104.14 0)
+			(at 151.13 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3542,7 +3552,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 101.6 121.92 0)
+		(at 124.46 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3553,7 +3563,7 @@
 		(fields_autoplaced yes)
 		(uuid "bb9a9561-7883-4a55-a734-a223fd916df6")
 		(property "Reference" "#GND012"
-			(at 101.6 127 0)
+			(at 124.46 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3564,7 +3574,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 101.6 119.38 0)
+			(at 124.46 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3574,7 +3584,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 101.6 121.92 0)
+			(at 124.46 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3585,7 +3595,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 101.6 132.08 0)
+			(at 124.46 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3596,7 +3606,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 101.6 129.54 0)
+			(at 124.46 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3621,7 +3631,7 @@
 	(symbol
 		(lib_name "R_1")
 		(lib_id "Device:R")
-		(at 93.98 85.09 90)
+		(at 116.84 86.36 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3632,7 +3642,7 @@
 		(fields_autoplaced yes)
 		(uuid "c16c5116-c2a9-49f4-9113-90ce2c54e546")
 		(property "Reference" "R7"
-			(at 93.98 78.74 90)
+			(at 116.84 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3642,7 +3652,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 93.98 81.28 90)
+			(at 116.84 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3652,7 +3662,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 93.98 86.868 90)
+			(at 116.84 88.138 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3663,7 +3673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 85.09 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3674,7 +3684,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 93.98 85.09 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3702,7 +3712,7 @@
 	(symbol
 		(lib_name "C_1")
 		(lib_id "Device:C")
-		(at 101.6 91.44 0)
+		(at 124.46 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3713,7 +3723,7 @@
 		(fields_autoplaced yes)
 		(uuid "c2f1edff-d29a-4077-8bfc-da1be6733c14")
 		(property "Reference" "C3"
-			(at 105.41 90.1699 0)
+			(at 128.27 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3724,7 +3734,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 105.41 92.7099 0)
+			(at 128.27 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3735,7 +3745,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 102.5652 95.25 0)
+			(at 125.4252 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3746,7 +3756,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 91.44 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3757,7 +3767,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 101.6 91.44 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3784,7 +3794,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
-		(at 83.82 111.76 0)
+		(at 106.68 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3795,7 +3805,7 @@
 		(fields_autoplaced yes)
 		(uuid "c34c140f-77c1-4f1b-b5e7-04568291ab85")
 		(property "Reference" "V5"
-			(at 87.63 109.0901 0)
+			(at 110.49 110.3601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3806,7 +3816,7 @@
 			)
 		)
 		(property "Value" "VPULSE"
-			(at 87.63 111.6301 0)
+			(at 110.49 112.9001 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3817,7 +3827,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3828,7 +3838,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3839,7 +3849,7 @@
 			)
 		)
 		(property "Description" "Voltage source, sinusoidal"
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3850,7 +3860,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3861,7 +3871,7 @@
 			)
 		)
 		(property "Sim.Params" "y1=0 y2=108m td=500m tr=1.247m tf=2u tw=1u per=1.25m"
-			(at 87.63 114.1701 0)
+			(at 110.49 115.4401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3872,7 +3882,7 @@
 			)
 		)
 		(property "Sim.Type" "PULSE"
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3883,7 +3893,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 83.82 111.76 0)
+			(at 106.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3912,7 +3922,7 @@
 	(symbol
 		(lib_name "R_1")
 		(lib_id "Device:R")
-		(at 157.48 82.55 90)
+		(at 180.34 83.82 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3923,7 +3933,7 @@
 		(fields_autoplaced yes)
 		(uuid "c92cfd50-d923-4556-ba93-ffef331ed373")
 		(property "Reference" "R10"
-			(at 157.48 76.2 90)
+			(at 180.34 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3933,7 +3943,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 157.48 78.74 90)
+			(at 180.34 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3943,7 +3953,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 157.48 84.328 90)
+			(at 180.34 85.598 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3954,7 +3964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 82.55 0)
+			(at 180.34 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3965,7 +3975,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 157.48 82.55 0)
+			(at 180.34 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3993,7 +4003,7 @@
 	(symbol
 		(lib_name "R_1")
 		(lib_id "Device:R")
-		(at 116.84 110.49 180)
+		(at 139.7 111.76 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4004,7 +4014,7 @@
 		(fields_autoplaced yes)
 		(uuid "d6219323-109a-4eda-8dca-019fa2665a0b")
 		(property "Reference" "R8"
-			(at 119.38 109.2199 0)
+			(at 142.24 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4015,7 +4025,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 119.38 111.7599 0)
+			(at 142.24 113.0299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4026,7 +4036,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.618 110.49 90)
+			(at 141.478 111.76 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4037,7 +4047,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 110.49 0)
+			(at 139.7 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4048,7 +4058,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 116.84 110.49 0)
+			(at 139.7 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4076,7 +4086,7 @@
 	(symbol
 		(lib_name "OPAMP_1")
 		(lib_id "Simulation_SPICE:OPAMP")
-		(at 177.8 85.09 0)
+		(at 200.66 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4087,7 +4097,7 @@
 		(fields_autoplaced yes)
 		(uuid "f24ac11d-5b95-4da9-8875-b00eba04da62")
 		(property "Reference" "U6"
-			(at 185.42 79.9398 0)
+			(at 208.28 81.2098 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4097,7 +4107,7 @@
 			)
 		)
 		(property "Value" "MC33202"
-			(at 185.42 81.8449 0)
+			(at 208.28 83.1149 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4107,7 +4117,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:CERDIP-8_W7.62mm_SideBrazed_LongPads_Socket"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4118,7 +4128,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mc33201-d.pdf"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4129,7 +4139,7 @@
 			)
 		)
 		(property "Description" "Dual Rail-to-Rail Op Amp, 2.2 MHz (1 unidad del MC33202, modelo AEi ONSEMI_MC33201)"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4140,7 +4150,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4151,7 +4161,7 @@
 			)
 		)
 		(property "Sim.Device" "SUBCKT"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4163,7 +4173,7 @@
 			)
 		)
 		(property "Sim.Library" "MC33201.lib"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4174,7 +4184,7 @@
 			)
 		)
 		(property "Sim.Name" "ONSEMI_MC33201"
-			(at 177.8 85.09 0)
+			(at 200.66 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4210,7 +4220,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 83.82 138.43 0)
+		(at 106.68 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4221,7 +4231,7 @@
 		(fields_autoplaced yes)
 		(uuid "f727ffc8-2f8d-405e-80b4-78fce9f00683")
 		(property "Reference" "#GND011"
-			(at 83.82 143.51 0)
+			(at 106.68 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4232,7 +4242,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 83.82 135.89 0)
+			(at 106.68 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4243,7 +4253,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 138.43 0)
+			(at 106.68 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4254,7 +4264,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 83.82 148.59 0)
+			(at 106.68 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4265,7 +4275,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 83.82 146.05 0)
+			(at 106.68 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

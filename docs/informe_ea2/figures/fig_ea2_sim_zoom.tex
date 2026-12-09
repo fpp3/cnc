@@ -1,0 +1,54 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=1 by 2,
+    vertical sep=0.55cm,
+    x descriptions at=edge bottom
+  },
+  width=0.91\linewidth,
+  xmin=480, xmax=620,
+  grid=both,
+  grid style={gray!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  legend style={font=\footnotesize, at={(0.02,0.96)}, anchor=north west, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}
+]
+
+\nextgroupplot[
+  height=4.8cm,
+  ylabel={Tensión [\si{\volt}]},
+  ymin=1.1, ymax=2.05,
+  title={Detalle de la transición por histéresis ante el atascamiento ($t \in [480, 620]\,\si{\milli\second}$)}
+]
+  \addplot[blue!80!black, thick] table[x=t_ms, y=v_amp, col sep=comma] {sources/sim_zoom.csv};
+  \addlegendentry{$V_{\text{amp}}$ (\texttt{U1B-})}
+
+  \addplot[orange!85!black, thick, dashed] table[x=t_ms, y=v_ref, col sep=comma] {sources/sim_zoom.csv};
+  \addlegendentry{$V_{\text{ref}}$ (\texttt{U1B+})}
+
+  \draw[red!70!black, dotted, thick] (axis cs:500,1.1) -- (axis cs:500,2.05);
+  \draw[black!60, dotted, thick] (axis cs:534.6,1.1) -- (axis cs:534.6,2.05);
+
+  \node[red!70!black, font=\scriptsize, anchor=south west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:502,1.13) {$t_{\text{ch}}=\SI{500}{\milli\second}$};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:537,1.87) {$t_{\text{disp}}=\SI{534.6}{\milli\second}$ ($\Delta t=\SI{34.6}{\milli\second}$)};
+  \node[orange!70!black, font=\scriptsize, anchor=south east, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:532,1.48) {$V_{\text{inH}}=\SI{1.451}{\volt}$};
+  \node[orange!70!black, font=\scriptsize, anchor=north, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:570,1.33) {$V_{\text{inL}}=\SI{1.360}{\volt}$};
+
+\nextgroupplot[
+  height=3.4cm,
+  xlabel={Tiempo [\si{\milli\second}]},
+  ylabel={$V_o$ [\si{\volt}]},
+  ymin=-0.25, ymax=3.75,
+  ytick={0, 1.65, 3.3}
+]
+  \addplot[green!55!black, very thick] table[x=t_ms, y=v_out, col sep=comma] {sources/sim_zoom.csv};
+  \addlegendentry{Salida $V_o$}
+
+  \draw[black!60, dotted, thick] (axis cs:534.6,-0.25) -- (axis cs:534.6,3.75);
+
+\end{groupplot}
+\end{tikzpicture}

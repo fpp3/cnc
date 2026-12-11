@@ -2,19 +2,19 @@
 
 \section{Caracterización Experimental de la Señal de Entrada}
 
-Previo al diseño de la placa acondicionadora, se registró la caída de tensión sobre una resistencia \textit{shunt} en el retorno del accionamiento del motor paso a paso utilizando un osciloscopio digital (Figura~\ref{fig.ea2:osc_entrada}).
+Previo al diseño de la placa acondicionadora, se registró la caída de tensión sobre una resistencia \textit{shunt} en el retorno del accionamiento del motor paso a paso utilizando un osciloscopio digital (Figura~\ref{fig.ea2:osc_entrada}). 
 
 \begin{figure}[!ht]
   \centering
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motorlibre_valorCC_pantalla.png}
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motorlibre_valorCC.jpeg}
     \caption{Motor en marcha libre ($V_{\text{medio}} = \SI{88.1}{\milli\volt}$).}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motortrabado_valorCC_pantalla.png}
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/motortrabado_valorCC.jpeg}
     \caption{Motor trabado ($V_{\text{medio}} = \SI{155}{\milli\volt}$).}
   \end{subfigure}
   \caption{Medición experimental en osciloscopio sobre la resistencia \textit{shunt} del motor paso a paso.}
@@ -83,23 +83,36 @@ Para una ganancia intermedia $A_v = 13.58$ ($R_{\text{pot,g}} \approx \SI{25.8}{
 
 \subsection{Etapa 3: Generación Dinámica de Referencia por PWM}
 La tensión de umbral de comparación se genera de forma dinámica mediante una
-señal PWM de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$ proveniente del
-microcontrolador ($f_{\text{PWM}} = \SI{10}{\kilo\hertz}$). Un filtro promediador pasa-bajos formado por $R_{\text{PWM}} = \SI{10}{\kilo\ohm}$ y $C_{\text{PWM}} = \SI{10}{\micro\farad}$ ($f_{c2} \approx \SI{1.59}{\hertz}$) extrae el valor medio proporcional al ciclo de trabajo $D$:
+señal PWM de período $T_{\text{PWM}}$ ($f_{\text{PWM}} = \SI{10}{\kilo\hertz}$)
+que conmuta entre $\SI{0}{\volt}$ y $\SI{3.3}{\volt}$ con ciclo de trabajo
+$D \in [0, 1]$, es decir, $v_{\text{PWM}}(t) = \SI{3.3}{\volt}$ durante
+$t_{\text{ON}} = D \cdot T_{\text{PWM}}$ y $\SI{0}{\volt}$ en el resto del
+período. Un filtro promediador pasa-bajos formado por $R_{\text{PWM}} =
+\SI{10}{\kilo\ohm}$ y $C_{\text{PWM}} = \SI{10}{\micro\farad}$ ($f_{c2} \approx
+\SI{1.59}{\hertz}$) atenúa en $\approx \SI{-76}{\decibel}$ la componente
+fundamental de $\SI{10}{\kilo\hertz}$ y sus armónicas, dejando pasar únicamente
+el valor medio (componente continua o término $a_0$ de Fourier):
 \begin{equation}
-  V_{\text{ref}} = D \cdot \SI{3.3}{\volt}
+  V_{\text{ref}} = \frac{1}{T_{\text{PWM}}} \int_0^{T_{\text{PWM}}} v_{\text{PWM}}(t)\,dt = \frac{1}{T_{\text{PWM}}} \int_0^{D \cdot T_{\text{PWM}}} \SI{3.3}{\volt}\,dt = D \cdot \SI{3.3}{\volt}
 \end{equation}
 Esto permite que el firmware modifique el umbral de corte en tiempo real (por ejemplo, elevándolo durante rampas de aceleración y reduciéndolo en marcha constante de \textit{homing}).
 
 \subsection{Etapa 4: Comparador con Histéresis}
-La segunda etapa activa compara la señal amplificada $V_{\text{amp}}$ (en la entrada inversora) contra la referencia $V_{\text{ref}}$ (en la entrada no inversora). Mediante realimentación positiva con una resistencia fija $R_h = \SI{120}{\kilo\ohm}$ en serie con un potenciómetro de ajuste $R_{\text{pot,h}} = \SI{50}{\kilo\ohm}$, el ancho de la ventana de histéresis $H$ resulta regulable según:
+La segunda etapa activa compara la señal amplificada $V_{\text{amp}}$ (en la entrada inversora) contra la tensión presente en el terminal no inversor ($V_+$), donde confluyen el equivalente de Thévenin de la referencia PWM ($V_{\text{ref}}$ en serie con $R_{\text{PWM}}$) y la realimentación positiva desde la salida $V_o$ a través de una resistencia fija $R_h = \SI{120}{\kilo\ohm}$ en serie con un potenciómetro de ajuste $R_{\text{pot,h}} = \SI{50}{\kilo\ohm}$. Despreciando la corriente de polarización de entrada del operacional ($I_+ \approx 0$), la ley de corrientes de Kirchhoff en el nodo no inversor establece:
+\begin{equation}
+  \frac{V_+ - V_{\text{ref}}}{R_{\text{PWM}}} + \frac{V_+ - V_o}{R_h + R_{\text{pot,h}}} = 0
+  \implies
+  V_+ = V_{\text{ref}} + \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_o - V_{\text{ref}})
+\end{equation}
+La conmutación ocurre cuando $V_{\text{amp}} = V_+$. Evaluando esta expresión en los dos niveles saturados de salida ($V_o = V_{OH}$ y $V_o = V_{OL}$), quedan determinados los umbrales superior e inferior de disparo:
+\begin{align}
+  V_{\text{inH}} &= V_+\big|_{V_o = V_{OH}} = V_{\text{ref}} + \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_{OH} - V_{\text{ref}}), \\
+  V_{\text{inL}} &= V_+\big|_{V_o = V_{OL}} = V_{\text{ref}} - \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_{\text{ref}} - V_{OL})
+\end{align}
+Restando ambos umbrales se cancela $V_{\text{ref}}$, por lo que el ancho de la ventana de histéresis $H$ resulta independiente del ciclo de trabajo del PWM y ajustable únicamente mediante $R_{\text{pot,h}}$:
 \begin{equation}
   H = V_{\text{inH}} - V_{\text{inL}} = \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_{OH} - V_{OL}) \in [\SI{183}{\milli\volt},\; \SI{254}{\milli\volt}]
 \end{equation}
-donde los umbrales de conmutación quedan determinados por:
-\begin{align}
-  V_{\text{inH}} &= V_{\text{ref}} + \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_{OH} - V_{\text{ref}}), \\
-  V_{\text{inL}} &= V_{\text{ref}} - \frac{R_{\text{PWM}}}{R_{\text{PWM}} + R_h + R_{\text{pot,h}}}(V_{\text{ref}} - V_{OL})
-\end{align}
 
 Considerando el caso de trabajo con $V_{\text{ref}} \approx \SI{1.4}{\volt}$, el potenciómetro en $R_{\text{pot,h}} = \SI{0}{\ohm}$ ($R_h = \SI{120}{\kilo\ohm}$, $R_{\text{PWM}} = \SI{10}{\kilo\ohm}$) y alimentación entre $V_{OL} = \SI{0}{\volt}$ y $V_{OH} = \SI{3.3}{\volt}$, los valores numéricos resultantes son:
 \begin{align}

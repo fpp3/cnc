@@ -1,0 +1,98 @@
+\chapter{Diseño Eléctrico del Controlador}
+\label{sec:diseno_electrico}
+
+\section{Secuenciador Digital \textit{Full-Step}}
+\label{sec:secuenciador_digital}
+
+Se adoptó excitación \textit{Full-Step} con dos fases activas simultáneamente, donde ambos devanados conducen en todo
+momento y cada pulso invierte la polaridad de una única fase por vez. De este modo se aprovecha la capacidad completa del
+motor bipolar para obtener el máximo torque dinámico y de retención mediante lógica enteramente digital.
+
+La máquina de estados sincrónica se implementó sin microcontrolador local, combinando un cuádruple biestable tipo D
+(\texttt{SN74LS175N}) y un multiplexor analógico doble (\texttt{CD4052BF}). Con dos bits de memoria ($Q_1, Q_2$) se
+codifican exactamente los $2^2=4$ estados del ciclo en código Gray, por lo que no existen estados prohibidos y el sistema
+arranca siempre en una posición válida. El registro dispara por flanco ascendente de \texttt{STEP} y entrega cada salida
+y su complemento ($\text{IN1}=Q_1$, $\text{IN2}=\overline{Q_1}$ para la fase A; $\text{IN3}=Q_2$,
+$\text{IN4}=\overline{Q_2}$ para la fase B), mientras el multiplexor selecciona el próximo estado según \texttt{DIR}:
+
+\begin{equation}
+  D_0 = Q_1^+ = \overline{\text{DIR}} \cdot \overline{Q_2} + \text{DIR} \cdot Q_2, \qquad
+  D_1 = Q_2^+ = \overline{\text{DIR}} \cdot Q_1 + \text{DIR} \cdot \overline{Q_1}
+  \label{eq.ej2:prox_estado}
+\end{equation}
+
+La tabla~\ref{tab.ej2:secuencia_gray} y la figura~\ref{fig.ej3:fsm_pasos} sintetizan los cuatro estados y sus
+transiciones, mientras que la figura~\ref{fig.ej3:cronograma_pasos} ilustra el tren de señales esperado en cuadratura
+antes y después de invertir \texttt{DIR}. Para acoplar las salidas CMOS del \texttt{CD4052BF} con las entradas TTL del
+\texttt{SN74LS175N}, se colocaron resistencias \textit{pull-down} de $6.8\kohm$ que evitan líneas flotantes durante la
+conmutación.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Estado} & $(Q_1, Q_2)$ & \textbf{IN1} & \textbf{IN2} & \textbf{IN3} & \textbf{IN4}
+    & \textbf{Fases} & \textbf{Próx.} ($\text{DIR}=0$) & \textbf{Próx.} ($\text{DIR}=1$) \\ \hline
+    $S_0$ & $(1, 0)$ & 1 & 0 & 0 & 1 & $A^+,\ B^-$ & $S_1: (1, 1)$ & $S_3: (0, 0)$ \\ \hline
+    $S_1$ & $(1, 1)$ & 1 & 0 & 1 & 0 & $A^+,\ B^+$ & $S_2: (0, 1)$ & $S_0: (1, 0)$ \\ \hline
+    $S_2$ & $(0, 1)$ & 0 & 1 & 1 & 0 & $A^-,\ B^+$ & $S_3: (0, 0)$ & $S_1: (1, 1)$ \\ \hline
+    $S_3$ & $(0, 0)$ & 0 & 1 & 0 & 1 & $A^-,\ B^-$ & $S_0: (1, 0)$ & $S_2: (0, 1)$ \\ \hline
+  \end{tabular}
+  \caption{Secuencia de estados y polaridad de las fases en ambos sentidos de giro.}
+  \label{tab.ej2:secuencia_gray}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \resizebox{0.58\textwidth}{!}{\input{figures/fig_ej3_fsm_pasos.tex}}
+  \caption{Diagrama de transiciones de estado en flanco ascendente de \texttt{STEP}.}
+  \label{fig.ej3:fsm_pasos}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \resizebox{0.92\textwidth}{!}{\input{figures/plot_ej3_cronograma_pasos.tex}}
+  \caption{Cronograma teórico esperado en cuadratura ante pulsos de \texttt{STEP} e inversión de \texttt{DIR}.}
+  \label{fig.ej3:cronograma_pasos}
+\end{figure}
+
+\section{Etapa de Potencia, Protección Inductiva y Sensado}
+\label{sec:potencia_sensado}
+
+La potencia se resolvió con un doble puente H \texttt{L298N}, elegido por su
+compatibilidad directa con $3.3\V$ en \texttt{ENABLE}, su aleta metálica para disipador y la exposición externa de los
+emisores inferiores. Debido a la caída de saturación de su etapa bipolar, incorpora un disipador de aluminio.
+
+Para absorber los picos inductivos generados durante la conmutación o deshabilitación de las bobinas, cada salida cuenta
+con un par de diodos Schottky \texttt{1N5822} hacia el bus de potencia y hacia masa (figura~\ref{crkt.ej4:puente_diodos}). Los retornos inferiores de ambos puentes se unifican hacia
+la bornera de sensado junto a masa: en la CNC se conectan al módulo analógico con resistencia derivadora (\textit{shunt}),
+mientras que en ensayos autónomos de banco se puentean directamente a masa.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/crkt_ej4_puente_diodos.tex}
+  \caption{Salida del \texttt{L298N}, red de enclavamiento con diodos Schottky y retorno común de sensado.}
+  \label{crkt.ej4:puente_diodos}
+\end{figure}
+
+\section{Alimentación e Interfaz Lógica de \texorpdfstring{$3.3\V$}{3.3 V}}
+\label{sec:alimentacion_interfaz}
+
+La entrada de alimentación incluye un diodo \texttt{1N5408} contra inversión de polaridad, capacitores electrolíticos y
+cerámicos como banco de corriente para los transitorios \textit{Full-Step}, y un regulador lineal \texttt{LM7805} que
+provee $+5\V$ estables para la lógica.
+
+Las líneas \texttt{STEP} y \texttt{ENABLE} ingresan directamente con resistencias \textit{pull-down} (y un LED indicador
+en \texttt{ENABLE}), ya que $3.3\V$ superan los umbrales $V_{IH(\min)}$ del \texttt{SN74LS175N} ($2.0\V$) y del
+\texttt{L298N} ($2.3\V$). En cambio, el \texttt{CD4052BF} alimentado con $+5\V$ requiere $V_{IH(\min)} = 3.5\V$, por lo
+que la señal \texttt{DIR} se eleva sin invertirla mediante dos transistores NPN \texttt{BC337} en cascada en corte y
+saturación (figura~\ref{crkt.ej2:adaptador_nivel}).
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/crkt_ej2_adaptador_nivel.tex}
+  \caption{Adaptador de nivel no inversor de $3.3\V$ a $5\V$ para la línea \texttt{DIR}.}
+  \label{crkt.ej2:adaptador_nivel}
+\end{figure}

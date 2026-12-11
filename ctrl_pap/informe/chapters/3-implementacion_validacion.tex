@@ -1,0 +1,31 @@
+\chapter{Implementación Física}
+\label{sec:diseno_pcb}
+
+El módulo se implementó íntegramente con componentes pasantes (\textit{through-hole}) sobre un circuito impreso simple
+faz, resolviendo los cruces de pistas mediante puentes cableados y montando el \texttt{L298N} sobre un disipador de
+aluminio en el borde superior (figura~\ref{fig.ej4:foto_placa}). El esquemático eléctrico completo se adjunta al final
+del informe.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/placa_armada.jpg}
+  \caption{Vista superior de la placa controladora PAP armada.}
+  \label{fig.ej4:foto_placa}
+\end{figure}
+
+\chapter{Conclusiones}
+\label{sec:conclusiones}
+
+Se diseñó e implementó físicamente un controlador modular para motores paso a paso bipolares en modo \textit{Full-Step}
+con arquitectura íntegramente discreta, orientado al accionamiento independiente de cada eje de una máquina CNC.
+
+La combinación del registro \texttt{SN74LS175N} y el multiplexor \texttt{CD4052BF} codifica los cuatro estados del ciclo
+en código Gray sin microcontrolador local, garantizando un arranque libre de estados prohibidos. La interfaz de entrada
+resuelve la compatibilidad con señales de control de $3.3\V$ mediante resistencias \textit{pull-down} en \texttt{STEP} y
+\texttt{ENABLE} y un adaptador de nivel no inversor a transistores para \texttt{DIR}, mientras que la etapa de potencia
+con \texttt{L298N}, diodos Schottky de enclavamiento y retorno unificado expone la corriente de fase para su sensado
+externo.
+
+Queda pendiente a mostrar en el coloquio la verificación funcional en marcha sobre un motor paso a paso bipolar,
+comprobando el avance ante pulsos de \texttt{STEP}, la inversión de giro con \texttt{DIR}, la habilitación mediante
+\texttt{ENABLE} y la regulación de $+5\V$.

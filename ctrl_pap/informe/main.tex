@@ -1,19 +1,17 @@
 \documentclass[]{informeutn}
 
 \usepackage{csquotes}
-\usepackage{multirow}
 \usetikzlibrary{arrows, arrows.meta, positioning, shapes.geometric, calc}
 \graphicspath{{images/}{figures/}{./}}
 
-\materia{EA2, TD2, MEIE}
-\titulo{Controlador Modular de Motor Paso a Paso Bipolar}
-\subtitulo{Descripción Funcional, Análisis Circuital y Diseño de PCB (ctrl\_pap)}
+\materia{Máquinas e Instalaciones Eléctricas I}
+\titulo{Trabajo Práctico Integrador}
+\subtitulo{Controlador de motores paso a paso Full-Step}
 \comision{4R2}
 \autores{
-  Gil, Ignacio - 401891 \\
-  Grasso, Gaston - 401892 \\
-  Palombo, Franco - 401910 \\
-  Prieto, Angelo - 401012
+  Grasso, Gastón -- 401892 \\
+  Palombo, Franco -- 401910 \\
+  Prieto, Angelo -- 401012
 }
 \fecha{\today}
 
@@ -24,8 +22,11 @@
   \thispagestyle{plain}
 
   \input{chapters/1-introduccion.tex}
-  \input{chapters/2-alimentacion_e_interfaz.tex}
-  \input{chapters/3-secuenciador_digital.tex}
-  \input{chapters/4-etapa_potencia_y_pcb.tex}
-  \input{chapters/5-conclusiones.tex}
+  \input{chapters/2-diseno_electrico.tex}
+  \input{chapters/3-implementacion_validacion.tex}
+
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Anexo: Esquemático Eléctrico Completo}
+  \includepdf[pages=-, fitpaper=true]{images/esquematico_ctrl_pap.pdf}
 \end{document}

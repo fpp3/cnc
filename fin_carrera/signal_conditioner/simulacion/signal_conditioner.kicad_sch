@@ -4,6 +4,16 @@
 	(generator_version "10.0")
 	(uuid "0171d6da-bbe1-45a0-bab8-ed8be30b2f48")
 	(paper "A4")
+	(title_block
+		(title "Simulación: Acondicionador de Señal")
+		(date "2026-12-10")
+		(rev "1.0")
+		(company "UTN-FRC - Electrónica Aplicada II (4R2) | TP Integrador")
+		(comment 1 "Prieto, Angelo (401012)")
+		(comment 2 "Palombo, Franco (401910)")
+		(comment 3 "Grasso, Gastón (401892)")
+		(comment 4 "Gil, Ignacio (401891)")
+	)
 	(lib_symbols
 		(symbol "C_1"
 			(pin_numbers
@@ -1549,7 +1559,7 @@
 	)
 	(text ".tran 10u 1"
 		(exclude_from_sim no)
-		(at 55.372 129.54 0)
+		(at 66.802 129.54 0)
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -1756,7 +1766,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 88.9) (xy 58.42 92.71)
+			(xy 73.66 97.79) (xy 73.66 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1866,7 +1876,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 102.87) (xy 58.42 107.95)
+			(xy 73.66 111.76) (xy 73.66 116.84)
 		)
 		(stroke
 			(width 0)
@@ -1986,7 +1996,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 58.42 88.9 0)
+		(at 73.66 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1995,8 +2005,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "065be7d1-59e3-48e7-89f1-23ad475a47db")
-		(property "Reference" "#PWR020"
-			(at 58.42 84.9 0)
+		(property "Reference" "#PWR01"
+			(at 73.66 93.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2007,7 +2017,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 58.42 84.9 0)
+			(at 73.66 93.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2017,7 +2027,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 58.42 88.9 0)
+			(at 73.66 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2027,7 +2037,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 88.9 0)
+			(at 73.66 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2037,7 +2047,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 58.42 88.9 0)
+			(at 73.66 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2052,7 +2062,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#PWR020")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -2070,7 +2080,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1612d2d7-3101-4de2-ac30-fc438b8a9c80")
-		(property "Reference" "#GND06"
+		(property "Reference" "#GND05"
 			(at 148.59 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -2130,7 +2140,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND06")
+					(reference "#GND05")
 					(unit 1)
 				)
 			)
@@ -2149,7 +2159,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f7ee87b-bfe3-4265-991f-7118d0bd5327")
-		(property "Reference" "R11"
+		(property "Reference" "R5"
 			(at 201.93 59.69 90)
 			(hide yes)
 			(show_name no)
@@ -2160,7 +2170,7 @@
 				)
 			)
 		)
-		(property "Value" "220k"
+		(property "Value" "120k"
 			(at 201.93 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2212,7 +2222,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "R11")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -2220,7 +2230,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 58.42 107.95 0)
+		(at 73.66 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2230,8 +2240,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2552eb27-8e77-4597-b71f-c0f0dba0175e")
-		(property "Reference" "#GND08"
-			(at 58.42 113.03 0)
+		(property "Reference" "#GND01"
+			(at 73.66 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2242,7 +2252,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 58.42 105.41 0)
+			(at 73.66 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2252,7 +2262,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 58.42 107.95 0)
+			(at 73.66 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2263,7 +2273,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
-			(at 58.42 118.11 0)
+			(at 73.66 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2274,7 +2284,7 @@
 			)
 		)
 		(property "Description" "0V reference potential for simulation"
-			(at 58.42 115.57 0)
+			(at 73.66 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2290,7 +2300,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND08")
+					(reference "#GND01")
 					(unit 1)
 				)
 			)
@@ -2298,7 +2308,7 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VDC")
-		(at 58.42 97.79 0)
+		(at 73.66 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2308,8 +2318,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "27d82451-2045-4c57-921e-ba3a8f1c4e41")
-		(property "Reference" "V2"
-			(at 62.23 96.3901 0)
+		(property "Reference" "V1"
+			(at 77.47 105.2801 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2320,7 +2330,7 @@
 			)
 		)
 		(property "Value" "3.3"
-			(at 62.23 98.9301 0)
+			(at 77.47 107.8201 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2331,7 +2341,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2342,7 +2352,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2353,7 +2363,7 @@
 			)
 		)
 		(property "Description" "Voltage source, DC"
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2364,7 +2374,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2375,7 +2385,7 @@
 			)
 		)
 		(property "Sim.Type" "DC"
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2386,7 +2396,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 58.42 97.79 0)
+			(at 73.66 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2406,7 +2416,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "V2")
+					(reference "V1")
 					(unit 1)
 				)
 			)
@@ -2424,7 +2434,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5a5bd492-8bfc-495f-85f4-5b302c06f3ce")
-		(property "Reference" "V12"
+		(property "Reference" "V4"
 			(at 110.49 126.8701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2533,7 +2543,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "V12")
+					(reference "V4")
 					(unit 1)
 				)
 			)
@@ -2551,7 +2561,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5ba48f77-7a1f-4347-825a-908dd05b82b1")
-		(property "Reference" "C6"
+		(property "Reference" "C2"
 			(at 189.23 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2615,7 +2625,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "C6")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -2634,7 +2644,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6481fbf1-9bd7-4c35-8152-90604d2c5876")
-		(property "Reference" "U5"
+		(property "Reference" "U1"
 			(at 158.75 83.7498 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2750,7 +2760,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "U5")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -2767,7 +2777,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "676cef59-56bc-4543-b582-c178202bf9c5")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR03"
 			(at 198.12 69.66 0)
 			(hide yes)
 			(show_name no)
@@ -2824,7 +2834,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#PWR021")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -2841,7 +2851,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d6dea4d-c6ee-43ed-ace7-bd62a07e4611")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR02"
 			(at 148.59 74.74 0)
 			(hide yes)
 			(show_name no)
@@ -2898,7 +2908,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#PWR019")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2916,7 +2926,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "700546a3-6731-4712-b187-0ba1a02bd175")
-		(property "Reference" "V7"
+		(property "Reference" "V2"
 			(at 110.49 95.1201 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3025,7 +3035,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "V7")
+					(reference "V2")
 					(unit 1)
 				)
 			)
@@ -3043,7 +3053,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "74f339ea-70d4-4e49-a2a8-3eeacc2a79dd")
-		(property "Reference" "#GND014"
+		(property "Reference" "#GND08"
 			(at 198.12 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3103,7 +3113,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND014")
+					(reference "#GND08")
 					(unit 1)
 				)
 			)
@@ -3121,7 +3131,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "900e3517-c479-402f-8ef0-45fb4aeaa325")
-		(property "Reference" "#GND013"
+		(property "Reference" "#GND04"
 			(at 139.7 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -3181,7 +3191,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND013")
+					(reference "#GND04")
 					(unit 1)
 				)
 			)
@@ -3199,7 +3209,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "921321b0-044a-4f2f-a38d-f66b91ddbf05")
-		(property "Reference" "V3"
+		(property "Reference" "V5"
 			(at 172.72 106.5501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3308,7 +3318,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "V3")
+					(reference "V5")
 					(unit 1)
 				)
 			)
@@ -3326,7 +3336,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9bb4c34e-b1a0-4e0c-b98a-1622bac9fa83")
-		(property "Reference" "#GND020"
+		(property "Reference" "#GND07"
 			(at 185.42 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -3386,7 +3396,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND020")
+					(reference "#GND07")
 					(unit 1)
 				)
 			)
@@ -3404,7 +3414,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "adeb3f49-0478-4b1b-a279-c89aadca9846")
-		(property "Reference" "#GND019"
+		(property "Reference" "#GND06"
 			(at 168.91 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -3464,7 +3474,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND019")
+					(reference "#GND06")
 					(unit 1)
 				)
 			)
@@ -3482,7 +3492,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b42b2097-430a-4997-a54f-a9d78b2d90c9")
-		(property "Reference" "R9"
+		(property "Reference" "R3"
 			(at 151.13 108.458 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3544,7 +3554,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "R9")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -3562,7 +3572,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb9a9561-7883-4a55-a734-a223fd916df6")
-		(property "Reference" "#GND012"
+		(property "Reference" "#GND03"
 			(at 124.46 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -3622,7 +3632,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND012")
+					(reference "#GND03")
 					(unit 1)
 				)
 			)
@@ -3641,7 +3651,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c16c5116-c2a9-49f4-9113-90ce2c54e546")
-		(property "Reference" "R7"
+		(property "Reference" "R1"
 			(at 116.84 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3703,7 +3713,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "R7")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -3722,7 +3732,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c2f1edff-d29a-4077-8bfc-da1be6733c14")
-		(property "Reference" "C3"
+		(property "Reference" "C1"
 			(at 128.27 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3786,7 +3796,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "C3")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -3804,7 +3814,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c34c140f-77c1-4f1b-b5e7-04568291ab85")
-		(property "Reference" "V5"
+		(property "Reference" "V3"
 			(at 110.49 110.3601 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3913,7 +3923,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "V5")
+					(reference "V3")
 					(unit 1)
 				)
 			)
@@ -3932,7 +3942,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c92cfd50-d923-4556-ba93-ffef331ed373")
-		(property "Reference" "R10"
+		(property "Reference" "R4"
 			(at 180.34 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3994,7 +4004,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "R10")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -4013,7 +4023,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d6219323-109a-4eda-8dca-019fa2665a0b")
-		(property "Reference" "R8"
+		(property "Reference" "R2"
 			(at 142.24 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4077,7 +4087,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "R8")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -4096,7 +4106,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f24ac11d-5b95-4da9-8875-b00eba04da62")
-		(property "Reference" "U6"
+		(property "Reference" "U2"
 			(at 208.28 81.2098 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4212,7 +4222,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "U6")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -4230,7 +4240,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f727ffc8-2f8d-405e-80b4-78fce9f00683")
-		(property "Reference" "#GND011"
+		(property "Reference" "#GND02"
 			(at 106.68 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -4291,7 +4301,7 @@
 		(instances
 			(project "signal_conditioner"
 				(path "/0171d6da-bbe1-45a0-bab8-ed8be30b2f48"
-					(reference "#GND011")
+					(reference "#GND02")
 					(unit 1)
 				)
 			)

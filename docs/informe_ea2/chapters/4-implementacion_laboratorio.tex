@@ -1,122 +1,114 @@
-\chapter{Implementación en Laboratorio y Protocolo de Medición}
+\chapter{Implementación y Ensayos en Laboratorio}
 
 \section{Montaje del Circuito Impreso}
 
-La placa acondicionadora fue diseñada en formato monocara con componentes \textit{through-hole} (THT), incluyendo zócalo DIP-8 para el integrado \texttt{MC33202}, trimpots multivuelta (\texttt{RV1}, \texttt{RV2} y \texttt{RV3}), borneras de alimentación, entrada, PWM y salida (\texttt{J1}--\texttt{J3}, \texttt{J7}) y tiras de pines dedicadas como puntos de prueba (\texttt{J4}, \texttt{J5}, \texttt{J6}).
-
-\begin{figure}[!ht]
-  \centering
-  \fbox{\parbox{0.82\linewidth}{
-    \centering\vspace{1.8cm}
-    \textit{[Espacio reservado para fotografía de la placa fabricada y ensamblada en laboratorio]}
-    \vspace{1.8cm}
-  }}
-  \caption{Placa implementada del acondicionador de señal (pendiente de registro fotográfico).}
-  \label{fig.ea2:foto_pcb}
-\end{figure}
-
-\section{Mediciones Recomendadas y Registro Experimental}
-
-Para verificar cuantitativamente cada etapa antes de conectar el módulo al eje de la CNC, se propone la siguiente secuencia de cuatro ensayos en banco de laboratorio.
-
-\subsection{Ensayo 1: Verificación de Ganancia Estática (\texttt{RV3} + \texttt{JP3})}
-\begin{enumerate}
-  \item Alimentar \texttt{J3} con $+\SI{3.3}{\volt}$ verificando ausencia de consumo anómalo.
-  \item Abrir \texttt{JP1} y cerrar \texttt{JP3} para inyectar tensión de prueba con el potenciómetro \texttt{RV3}.
-  \item Ajustar \texttt{RV3} en valores conocidos entre $\SI{50}{\milli\volt}$ y $\SI{200}{\milli\volt}$ medidos en \texttt{J6}, y registrar la salida amplificada $V_{\text{amp}}$ en \texttt{J5} para distintos ajustes de \texttt{RV1} (Tabla~\ref{tab.ea2:med_ganancia}).
-\end{enumerate}
-
-\begin{table}[!ht]
-  \centering
-  \small
-  \begin{tabular}{cccc}
-    \toprule
-    \textbf{$V_{\text{in}}$ en \texttt{J6} [\si{\milli\volt}]} & \textbf{$V_{\text{amp}}$ en \texttt{J5} [\si{\volt}]} & \textbf{Ganancia medida ($V_{\text{amp}}/V_{\text{in}}$)} & \textbf{Error vs. teórico [\%]} \\
-    \midrule
-    \SI{50}{}  & \dots & \dots & \dots \\
-    \SI{90}{}  & \dots & \dots & \dots \\
-    \SI{150}{} & \dots & \dots & \dots \\
-    \SI{200}{} & \dots & \dots & \dots \\
-    \bottomrule
-  \end{tabular}
-  \caption{Planilla de registro para la linealidad y ganancia de la etapa amplificadora \texttt{U1A}.}
-  \label{tab.ea2:med_ganancia}
-\end{table}
-
-\subsection{Ensayo 2: Caracterización del Filtro Promediador PWM}
-\begin{enumerate}
-  \item Aplicar en \texttt{J2} una señal PWM de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$ y frecuencia $f_{\text{PWM}} = \SI{10}{\kilo\hertz}$ (desde el microcontrolador o generador de funciones).
-  \item Medir con multímetro el valor medio sobre \texttt{C5} (pin~5 de \texttt{U1B}) y con osciloscopio en acoplamiento AC el rizado pico a pico residual $\Delta V_{\text{rizado}}$ para ciclos de trabajo entre $20\%$ y $80\%$ (Tabla~\ref{tab.ea2:med_pwm}).
-\end{enumerate}
-
-\begin{table}[!ht]
-  \centering
-  \small
-  \begin{tabular}{cccc}
-    \toprule
-    \textbf{Ciclo de trabajo $D$ [\%]} & \textbf{$V_{\text{ref}}$ teórico [\si{\volt}]} & \textbf{$V_{\text{ref}}$ medido [\si{\volt}]} & \textbf{Rizado AC $\Delta V_{\text{pp}}$ [\si{\milli\volt}]} \\
-    \midrule
-    20\% & \SI{0.66}{} & \dots & \dots \\
-    42\% & \SI{1.39}{} & \dots & \dots \\
-    60\% & \SI{1.98}{} & \dots & \dots \\
-    80\% & \SI{2.64}{} & \dots & \dots \\
-    \bottomrule
-  \end{tabular}
-  \caption{Planilla de registro para el filtro promediador PWM (\texttt{R5}-\texttt{C5}).}
-  \label{tab.ea2:med_pwm}
-\end{table}
-
-\subsection{Ensayo 3: Medición de Umbrales e Histéresis del Comparador}
-\begin{enumerate}
-  \item Fijar el PWM en $D = 42\%$ ($V_{\text{ref}} \approx \SI{1.39}{\volt}$).
-  \item Aumentar lentamente $V_{\text{in}}$ con \texttt{RV3} hasta observar la transición descendente de $V_o$ (\SI{3.3}{\volt} $\rightarrow$ \SI{0}{\volt}) en \texttt{J4} y anotar el valor de $V_{\text{amp}}$ en \texttt{J5} como $V_{\text{inH}}$.
-  \item Reducir luego $V_{\text{in}}$ hasta que $V_o$ retorne a $\SI{3.3}{\volt}$ y registrar $V_{\text{inL}}$, calculando $H = V_{\text{inH}} - V_{\text{inL}}$ (Tabla~\ref{tab.ea2:med_hyst}).
-\end{enumerate}
-
-\begin{table}[!ht]
-  \centering
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{ccccc}
-    \toprule
-    \textbf{Ajuste \texttt{RV2}} & \textbf{$V_{\text{inH}}$ med. [\si{\volt}]} & \textbf{$V_{\text{inL}}$ med. [\si{\volt}]} & \textbf{$H$ med. [\si{\milli\volt}]} & \textbf{$H$ teór. [\si{\milli\volt}]} \\
-    \midrule
-    Mínimo ($\SI{0}{\kilo\ohm}$)    & \dots & \dots & \dots & \SI{157}{} \\
-    Medio ($\sim\SI{20}{\kilo\ohm}$)& \dots & \dots & \dots & \SI{143}{} \\
-    Máximo ($\SI{50}{\kilo\ohm}$)   & \dots & \dots & \dots & \SI{127}{} \\
-    \bottomrule
-  \end{tabular}
-  \caption{Planilla de registro para los umbrales de conmutación e histéresis de \texttt{U1B}.}
-  \label{tab.ea2:med_hyst}
-\end{table}
-
-\subsection{Ensayo 4: Validación Dinámica con Motor Real (Libre vs. Trabado)}
-\begin{enumerate}
-  \item Abrir \texttt{JP3} y cerrar \texttt{JP1} para conectar la entrada de \texttt{J1} a la resistencia \textit{shunt} del driver del motor paso a paso.
-  \item Capturar simultáneamente en los dos canales del osciloscopio la señal amplificada $V_{\text{amp}}$ (\texttt{J5}, CH1) y la salida digital $V_o$ (\texttt{J4}, CH2) mientras se hace colisionar el eje contra un tope físico, midiendo el tiempo de retardo $\Delta t$ entre el impacto y el flanco descendente.
-\end{enumerate}
+El esquemático y PCB para diseñar y fabricar la placa se encuentran en el Anexo.
+En la Figura~\ref{fig.ea2:foto_pcb} se presentan imágenes del circuito
+implementado y de un gabinete que se ha impreso en 3D para la misma.
 
 \begin{figure}[!ht]
   \centering
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \fbox{\parbox{0.92\linewidth}{
-      \centering\vspace{1.6cm}
-      \textit{[Captura osciloscopio: $V_{\text{amp}}$ vs. $V_{\text{ref}}$ y $V_o$ en marcha libre y trabado]}
-      \vspace{1.6cm}
-    }}
-    \caption{Respuesta temporal en osciloscopio.}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{pictures/pcb_implementado.jpeg}
+    \caption{Placa ensamblada.}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \fbox{\parbox{0.92\linewidth}{
-      \centering\vspace{1.6cm}
-      \textit{[Captura osciloscopio: detalle del flanco de disparo y tiempo de respuesta $\Delta t$]}
-      \vspace{1.6cm}
-    }}
-    \caption{Detalle del disparo ante colisión.}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{pictures/pcb_gabinetito.jpeg}
+    \caption{Módulo montado dentro de su gabinete impreso en 3D.}
   \end{subfigure}
-  \caption{Espacio reservado para las capturas de osciloscopio del ensayo dinámico completo.}
-  \label{fig.ea2:med_dinamica}
+  \caption{Implementación física del acondicionador de señal.}
+  \label{fig.ea2:foto_pcb}
 \end{figure}
+
+\section{Validación del Umbral Dinámico por PWM}
+
+Para comprobar el desplazamiento del umbral de comparación en función del ciclo
+de trabajo del PWM de referencia, se inyectó una señal triangular periódica
+(rampa) en la entrada y se registró simultáneamente en osciloscopio la rampa
+(CH1, amarillo) y la salida digital del comparador $V_o$ (CH2, cian).
+
+En la Figura~\ref{fig.ea2:med_pwm_rampa} se presentan las capturas obtenidas para ciclos de trabajo del $10\%$, $42\%$ y $80\%$.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/NewFile2.png}
+    \caption{PWM al $10\%$ ($\sim 26\%$ en alto).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/NewFile3.png}
+    \caption{PWM al $42\%$ ($\sim 59\%$ en alto).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/NewFile4.png}
+    \caption{PWM al $80\%$ ($\sim 86\%$ en alto).}
+  \end{subfigure}
+  \caption{Respuesta del comparador ante una entrada en rampa al variar el ciclo de trabajo del PWM de referencia.}
+  \label{fig.ea2:med_pwm_rampa}
+\end{figure}
+
+Se verifica experimentalmente que al incrementar el ciclo de trabajo del PWM el umbral de disparo asciende de forma proporcional a lo largo de la excursión de la rampa:
+\begin{itemize}
+  \item \textbf{PWM al $10\%$:} El umbral de referencia se ubica próximo al valle inferior de la rampa, por lo que $V_o$ permanece en nivel alto ($\sim \SI{3.2}{\volt}$) únicamente durante un $26\%$ del período y conmuta a $\SI{0}{\volt}$ en el resto del ciclo.
+  \item \textbf{PWM al $42\%$:} Corresponde al punto de operación seleccionado en diseño ($V_{\text{ref,nom}} \approx \SI{1.39}{\volt}$); la conmutación ocurre en la zona media de la rampa ($\sim 59\%$ en alto), mostrando transiciones limpias sin oscilaciones ni rebotes.
+  \item \textbf{PWM al $80\%$:} La referencia sube hacia la cresta superior, manteniendo la salida en nivel alto durante el $86\%$ del período y conmutando a $\SI{0}{\volt}$ solo cuando la señal supera el pico superior.
+\end{itemize}
+
+Para el punto de trabajo con $D = 42\%$, se relevaron además las tensiones de disparo del comparador sobre la entrada amplificada: el umbral superior de conmutación a nivel bajo resultó en $V_{\text{inH}} = \SI{1.53}{\volt}$ y el umbral inferior de rearme a nivel alto en $V_{\text{inL}} = \SI{1.34}{\volt}$. A partir de ambos valores se determina directamente la ventana de histéresis experimental:
+\begin{equation}
+  H_{\text{med}} = V_{\text{inH}} - V_{\text{inL}} = \SI{1.53}{\volt} - \SI{1.34}{\volt} = \SI{190}{\milli\volt}
+\end{equation}
+Este valor queda contenido dentro del rango de diseño ajustable ($[\SI{183}{\milli\volt},\; \SI{254}{\milli\volt}]$) y guarda estrecha correspondencia con la simulación ($V_{\text{inH}} = \SI{1.515}{\volt}$, $V_{\text{inL}} \approx \SI{1.315}{\volt}$), garantizando inmunidad frente a ruidos y rebotes en torno al umbral.
+
+\section{Validación Funcional con Motor Paso a Paso}
+
+Finalmente, se conectó el motor paso a paso a la entrada del circuito fijando el
+PWM de referencia en el punto de calibración ($D = 42\%$). Se registraron en
+osciloscopio la tensión acondicionada $V_{\text{amp}}$ a la salida del
+amplificador (CH1, amarillo) y la salida digital del comparador $V_o$ (CH2,
+cian) tanto en marcha libre como ante el bloqueo mecánico del rotor
+(Figura~\ref{fig.ea2:med_motor}).
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/NewFile0.png}
+    \caption{Motor libre: $V_{\text{amp}} = \SI{1.08}{\volt}$, $V_o = \SI{3.18}{\volt}$.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{pictures/NewFile1.png}
+    \caption{Motor bloqueado: $V_{\text{amp}} = \SI{2.17}{\volt}$, $V_o = \SI{44.8}{\milli\volt}$.}
+  \end{subfigure}
+  \caption{Medición en laboratorio de la señal amplificada $V_{\text{amp}}$ (CH1) y la salida del comparador $V_o$ (CH2) frente al estado real del motor.}
+  \label{fig.ea2:med_motor}
+\end{figure}
+
+En el Cuadro~\ref{tab.ea2:comparacion_lab_sim} se contrastan los niveles de continua medidos en laboratorio frente a los obtenidos previamente en la simulación SPICE.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Condición de ensayo} & \textbf{$V_{\text{amp}}$ sim. [\si{\volt}]} & \textbf{$V_{\text{amp}}$ med. [\si{\volt}]} & \textbf{$V_o$ sim. [\si{\volt}]} & \textbf{$V_o$ med. [\si{\volt}]} \\
+    \midrule
+    Motor en marcha libre & \SI{1.190}{} & \SI{1.08}{} & \SI{3.282}{} & \SI{3.18}{} \\
+    Motor bloqueado       & \SI{2.102}{} & \SI{2.17}{} & \SI{0.0002}{} & \SI{0.045}{} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comparación entre los resultados de simulación SPICE y las mediciones experimentales.}
+  \label{tab.ea2:comparacion_lab_sim}
+\end{table}
+
+Los resultados experimentales confirman una excelente concordancia con el modelo simulado: el filtro de entrada suprime el rizado de conmutación entregando una tensión continua limpia a la salida del amplificador, la señal amplificada se duplica al trabar el motor ($+101\%$, de $\SI{1.08}{\volt}$ a $\SI{2.17}{\volt}$) y la salida digital conmuta de $\SI{3.18}{\volt}$ a $\SI{44.8}{\milli\volt}$, niveles compatibles de forma directa con las entradas digitales de $\SI{3.3}{\volt}$ del microcontrolador.

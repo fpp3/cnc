@@ -1,18 +1,32 @@
 \chapter{Introducción}
 
-El presente informe documenta el diseño, la simulación y la propuesta de validación experimental de la etapa analógica de acondicionamiento de señal y detección de fin de carrera sin sensores (\textit{sensorless endstop} o \textit{stall detection}) para el proyecto integrador de Control Numérico Computarizado (CNC).
+El presente informe documenta el diseño, la simulación y la propuesta de
+validación experimental de la etapa analógica de acondicionamiento de señal y
+detección de fin de carrera sin sensores (\textit{stall detection}) para el
+proyecto integrador de Control Numérico Computarizado (CNC).
 
-\section{Relación con el Anteproyecto y Alcance Final}
-
-En el capítulo correspondiente a Electrónica Aplicada II del anteproyecto del proyecto CNC, se estableció como objetivo reemplazar los interruptores electromecánicos de fin de carrera por un sistema electrónico capaz de detectar colisiones o atascamientos mecánicos a partir de la variación de corriente en el motor paso a paso. Para ello, se definieron cuatro requerimientos funcionales: sensado resistivo por \textit{shunt}, acondicionamiento y amplificación al rango del sistema de control, filtrado analógico pasa-bajos de armónicos de conmutación y discriminación de umbral con histéresis.
-
-Respecto a la arquitectura preliminar del anteproyecto, que contemplaba una doble vía de salida (una salida analógica continua hacia el ADC del microcontrolador y una salida digital de disparo rápido), en el desarrollo final se resolvió \textbf{implementar exclusivamente la salida digital del comparador con histéresis} hacia la línea de interrupción externa (\texttt{EXTI}) del microcontrolador. Esta decisión simplifica el hardware, evita el consumo continuo de canales ADC y tiempo de muestreo en el firmware, y permite ajustar el umbral de detección de manera dinámica mediante una señal PWM generada por el propio microcontrolador.
+En el ámbito de la materia se estableció como objetivo reemplazar los
+interruptores electromecánicos de fin de carrera por un sistema electrónico
+capaz de detectar colisiones o atascamientos mecánicos a partir de la variación
+de corriente en el motor paso a paso. Para ello, se definieron cuatro
+requerimientos funcionales: sensado mediante resistencia shunt, filtrado
+analógico pasa-bajos para medición de nivel medio de tensión, acondicionamiento
+y amplificación al rango del sistema de control y, discriminación de umbral
+mediante comparador con
+histéresis. Se ha implementado además la posibilidad de ajustar el umbral de
+detección de manera dinámica mediante una señal PWM.
 
 \section{Objetivos Específicos}
 
 \begin{itemize}
-  \item Caracterizar experimentalmente la variación de corriente en la resistencia \textit{shunt} entre marcha libre y condición de atascamiento.
-  \item Diseñar la cadena analógica de filtrado, amplificación y comparación con histéresis alimentada con fuente simple de $\SI{3.3}{\volt}$, compatible con la lógica CMOS del microcontrolador STM32/GD32.
-  \item Incorporar un filtro promediador para generar dinámicamente la tensión de referencia del comparador mediante modulación por ancho de pulso (PWM).
-  \item Verificar el comportamiento transitorio y en frecuencia mediante simulación SPICE en KiCad y diseñar el circuito impreso monocara para su montaje y ensayo en laboratorio.
+  \item Caracterizar experimentalmente la variación de corriente en la
+      resistencia \textit{shunt} entre marcha libre y condición de atascamiento
+        para determinar los parámetros de diseño.
+  \item Diseñar la cadena analógica de la señal de entrada: filtrado, amplificación y comparación con
+      histéresis alimentada con fuente simple de $\SI{3.3}{\volt}$, compatible
+        con la lógica CMOS del microcontrolador STM32.
+  \item Incorporar una tensión de referencia dinámica para el comparador
+      mediante PWM.
+  \item Verificar el comportamiento transitorio y en frecuencia mediante
+      simulación y diseñar el circuito impreso para su montaje y ensayo en laboratorio.
 \end{itemize}

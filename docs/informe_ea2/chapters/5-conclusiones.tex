@@ -1,13 +1,31 @@
 \chapter{Conclusiones}
 
-El diseño desarrollado e implementado en circuito impreso satisface de manera integral los requerimientos planteados en el anteproyecto de Electrónica Aplicada II, demostrando la factibilidad de implementar finales de carrera electrónicos sin sensores mecánicos mediante procesamiento analógico de la corriente de alimentación del motor paso a paso.
+El diseño desarrollado, simulado e implementado en circuito impreso satisface de
+manera integral los requerimientos planteados en el anteproyecto de Electrónica
+Aplicada II, demostrando en laboratorio la factibilidad de implementar finales
+de carrera electrónicos sin sensores mecánicos mediante procesamiento analógico
+de la corriente del motor paso a paso.
 
-\section{Verificación de Cumplimiento del Anteproyecto}
+Se comprobó experimentalmente que el atascamiento del rotor produce un
+incremento neto en la tensión media sobre el \textit{shunt} (de
+$\SI{88.1}{\milli\volt}$ a $\SI{155}{\milli\volt}$), generando una magnitud
+física repetible para detectar colisiones.
 
-\begin{itemize}
-  \item \textbf{Sensado de corriente:} Se validó experimentalmente que el atascamiento del rotor produce un aumento del $+76\%$ en la tensión media sobre el \textit{shunt} (de $\SI{88.1}{\milli\volt}$ a $\SI{155}{\milli\volt}$), proporcionando una magnitud física repetible para detectar colisiones.
-  \item \textbf{Filtrado analógico y acondicionamiento:} Las etapas \texttt{R2}-\texttt{C1} y \texttt{U1A} (\texttt{MC33202}) atenúan en más de $\SI{53}{\decibel}$ las componentes de conmutación de $\SI{800}{\hertz}$ y amplifican la envolvente continua con ganancia ajustable ($A_v \in [11, 16]$) dentro del rango unipolar de $\SI{0}{\volt}$ a $\SI{3.3}{\volt}$.
-  \item \textbf{Discriminación de umbral con histéresis y referencia dinámica:} Si bien se prescindió de la salida continua hacia el ADC prevista inicialmente, la vía de disparo rápido mediante el comparador \texttt{U1B} con histéresis ajustable ($127\text{--}\SI{157}{\milli\volt}$) y umbral dinámico por PWM filtrado (\texttt{R5}-\texttt{C5}) cumple con la función de protección determinística, entregando una transición limpia de flanco descendente en $\approx \SI{34.6}{\milli\second}$ según la simulación SPICE.
-\end{itemize}
+Las etapas de filtrado eliminan eficazmente las componentes de conmutación de
+$\SI{800}{\hertz}$ y escalan la envolvente continua con ganancia ajustable,
+obteniendo en banco $\SI{1.08}{\volt}$ en giro libre y $\SI{2.17}{\volt}$ ante
+bloqueo.
 
-Como etapa siguiente, una vez completadas las mediciones de laboratorio detalladas en el capítulo anterior sobre la placa fabricada, se procederá a ajustar el ciclo de trabajo del PWM en el firmware de control y habilitar el enmascaramiento de arranque de $\SI{100}{\milli\second}$ para su integración definitiva en los tres ejes de la CNC.
+La vía de disparo rápido mediante el comparador con histéresis ajustable y
+umbral dinámico por PWM filtrado cumple con la función de protección
+determinística. Los ensayos en rampa con ciclos de trabajo del $10\%$, $42\%$ y
+$80\%$ validaron la calibración dinámica por firmware, midiéndose umbrales de
+conmutación de $V_{\text{inH}} = \SI{1.53}{\volt}$ y $V_{\text{inL}} = \SI{1.34}{\volt}$
+(histéresis de $\SI{190}{\milli\volt}$), y la prueba con motor
+real confirmó una conmutación limpia de $\SI{3.18}{\volt}$ a
+$\SI{44.8}{\milli\volt}$ compatible de forma directa con la lógica del microcontrolador.
+
+De este modo, la etapa electrónica de sensado y detección queda completamente
+validada tanto en simulación como en hardware físico montado en su gabinete,
+lista para su integración en los ejes de la máquina CNC.
+

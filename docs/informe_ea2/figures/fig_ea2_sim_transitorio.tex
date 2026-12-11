@@ -18,21 +18,20 @@
   height=5.2cm,
   ylabel={Tensión [\si{\volt}]},
   ymin=0, ymax=2.45,
-  title={Evolución temporal de la señal amplificada, referencia dinámica y salida del comparador}
 ]
   \addplot[blue!80!black, thick] table[x=t_ms, y=v_amp, col sep=comma] {sources/sim_full.csv};
-  \addlegendentry{$V_{\text{amp}}$ (Entrada inversora \texttt{U1B-})}
+  \addlegendentry{$V_{\text{amp}}$}
 
   \addplot[orange!85!black, thick, dashed] table[x=t_ms, y=v_ref, col sep=comma] {sources/sim_full.csv};
-  \addlegendentry{$V_{\text{ref}}$ (PWM filtrado + histéresis \texttt{U1B+})}
+  \addlegendentry{$V_{\text{ref}}$ (PWM filtrado + histéresis)}
 
   \draw[red!70!black, dotted, thick] (axis cs:500,0) -- (axis cs:500,2.45);
   \node[red!70!black, font=\scriptsize, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt]
     at (axis cs:510,0.42) {Atascamiento ($t=\SI{500}{\milli\second}$)};
 
-  \draw[gray!70!black, dotted, thick] (axis cs:82,0) -- (axis cs:82,2.45);
+  \draw[gray!70!black, dotted, thick] (axis cs:89.6,0) -- (axis cs:89.6,2.45);
   \node[gray!60!black, font=\scriptsize, anchor=south west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
-    at (axis cs:92,0.12) {Estabilización inicial};
+    at (axis cs:98,0.12) {Estabilización inicial};
 
 \nextgroupplot[
   height=3.6cm,
@@ -46,7 +45,7 @@
 
   \draw[red!70!black, dotted, thick] (axis cs:500,-0.25) -- (axis cs:500,3.75);
   \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt]
-    at (axis cs:545,2.75) {Disparo limpio en $t=\SI{534.6}{\milli\second}$};
+    at (axis cs:555,2.75) {Disparo limpio en $t=\SI{544.8}{\milli\second}$};
 
 \end{groupplot}
 \end{tikzpicture}

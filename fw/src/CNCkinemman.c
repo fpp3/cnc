@@ -165,22 +165,22 @@ void vKinemManager(void *pvParameters) {
                         float speed = (cmd.type == MOTION_CMD_MOVE_RAPID) ? MAX_FEEDRATE_MM_MIN : cmd.feedrate_mm_min;
                         if (cnc_get_state() != CNC_STATE_ALARM && cnc_get_state() != CNC_STATE_HOMING) {
                             cnc_set_state(CNC_STATE_RUN);
+
+                            stepper_start_move(dx, dy, dz, speed);
+
+                            /* Bloquearse hasta que la ISR del Timer complete los pulsos */
+                            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+
+                            if (cnc_get_state() == CNC_STATE_RUN) {
+                                cnc_set_state(CNC_STATE_IDLE);
+                            }
+
+                            float rx = 0.0f, ry = 0.0f, rz = 0.0f;
+                            stepper_get_position(&rx, &ry, &rz);
+                            current_pos_x = (int32_t)lroundf(rx * STEPS_PER_MM_X);
+                            current_pos_y = (int32_t)lroundf(ry * STEPS_PER_MM_Y);
+                            current_pos_z = (int32_t)lroundf(rz * STEPS_PER_MM_Z);
                         }
-
-                        stepper_start_move(dx, dy, dz, speed);
-
-                        /* Bloquearse hasta que la ISR del Timer complete los pulsos */
-                        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-
-                        if (cnc_get_state() == CNC_STATE_RUN) {
-                            cnc_set_state(CNC_STATE_IDLE);
-                        }
-
-                        float rx = 0.0f, ry = 0.0f, rz = 0.0f;
-                        stepper_get_position(&rx, &ry, &rz);
-                        current_pos_x = (int32_t)lroundf(rx * STEPS_PER_MM_X);
-                        current_pos_y = (int32_t)lroundf(ry * STEPS_PER_MM_Y);
-                        current_pos_z = (int32_t)lroundf(rz * STEPS_PER_MM_Z);
                     }
                 }
             }
